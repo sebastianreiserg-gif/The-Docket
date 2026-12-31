@@ -151,6 +151,11 @@
   }
   .dict-tools{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px;} .dict-tools summary{cursor:pointer;font-size:14px;min-height:28px;}
   .dt-label{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink-soft);margin:12px 0 6px;} .dt-row{display:flex;flex-wrap:wrap;gap:8px;}
+ input[type="search"]{padding:11px 12px;border:1px solid var(--rule);background:var(--paper);font-size:15px;font-family:inherit;color:var(--ink);box-sizing:border-box;}
+  .es-box{border:1px solid var(--rule);padding:4px 14px 12px;margin-bottom:22px;} .es-box>summary,.es-h{cursor:pointer;font-family:'Libre Caslon Display',Georgia,serif;font-size:21px;color:var(--oxblood);padding:8px 0;} .es-h{cursor:default;padding:0 0 8px;}
+  .es-part,.cp-el{border:1px solid var(--rule);margin:0 0 8px;} .es-part>summary,.cp-el>summary{cursor:pointer;padding:10px 12px;font-size:14.5px;font-weight:600;line-height:1.4;} .es-in{padding:2px 12px 12px;}
+  .es-own{margin:4px 0 14px;padding-left:22px;font-size:15px;line-height:1.5;} .es-own li{margin-bottom:8px;}
+  .cp-kind{font-size:14px;font-weight:700;color:var(--ink-soft);margin:18px 0 8px;}
   .searchwrap input:focus{outline:2px solid var(--oxblood);outline-offset:-1px;}
   .searchwrap .icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:0.5;font-size:13px;}
 
@@ -428,9 +433,31 @@
   .help{font-size:11.5px;color:var(--ink-soft);margin-top:5px;line-height:1.5;}
   .err-box{background:rgba(122,45,45,0.08);border:1px solid var(--oxblood);color:var(--oxblood-dark);padding:10px 12px;font-size:12.5px;font-family:'IBM Plex Mono',monospace;margin-top:12px;}
 
+  .m-bar{display:none;}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .home-tabs{display:flex;border-bottom:1px solid var(--rule);background:var(--paper-raised);padding:0 24px;}
+  .home-tabs button{flex:0 1 auto;padding:13px 18px;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;font-size:15px;color:var(--ink-soft);font-family:inherit;}
+  .home-tabs button[aria-selected="true"]{color:var(--oxblood);border-bottom-color:var(--oxblood);font-weight:700;}
+  .tool-list{border:1px solid var(--rule);background:var(--paper-raised);}
+  .tool-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:13px 16px;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;font-family:inherit;color:var(--ink);}
+  .tool-row:last-child{border-bottom:0;} .tool-row:hover{background:rgba(122,45,45,0.05);}
+  .tool-row b,.way-card b{display:block;font-size:16px;} .tool-row small,.way-card small{display:block;font-size:13px;line-height:1.4;color:var(--ink-soft);margin-top:2px;}
+  .tool-row em{font-style:normal;font-size:13px;color:var(--ink-soft);white-space:nowrap;}
+  .more-tools{margin-top:16px;} .more-tools summary{cursor:pointer;padding:8px 0;font-size:14px;color:var(--ink-soft);}
+  .way-card{display:block;width:100%;text-align:left;padding:14px 16px;margin-bottom:16px;border:1px solid var(--oxblood);background:rgba(122,45,45,0.05);cursor:pointer;font-family:inherit;color:var(--ink);}
+  .study-now{width:100%;padding:15px;font-size:15px;}
+  .entry .topics{font-size:13.5px;line-height:1.45;color:var(--ink-soft);margin-top:3px;}
+  .content>.tool-list,.content>.more-tools,.content>.way-card,.content>.study-now{max-width:760px;}
   @media (max-width:720px){
     #app{flex-direction:column;}
-    .sidebar{width:100%;flex-direction:row;overflow-x:auto;padding:12px 0;}
+    .sidebar{display:none;}
+    input.legal-pad-section-title{font-size:22px !important;}
+    .m-bar{display:flex;gap:8px;padding:10px 12px;background:var(--paper-raised);border-bottom:1px solid var(--rule);}
+    .m-bar select{flex:1;min-width:0;font-family:'Libre Caslon Display',Georgia,serif;font-size:20px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);}
+    .m-bar button{width:46px;font-size:21px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);}
+    .topbar{padding:10px 12px;} .home-tabs~.content,.topbar~.content{padding:14px 12px;} .top-actions .btn{flex:1 1 auto;}
+    .topbar:has(+.home-tabs) h1{display:none;}
+    .home-tabs{padding:0;position:sticky;top:0;z-index:3;} .home-tabs button{flex:1;padding:13px 4px;}
     .brand{display:none;}
     .sidebar-foot{margin-top:0;border-top:none;border-left:1px solid var(--rule);padding:0 16px;}
     .course-tab{white-space:nowrap;border-bottom:none;}
@@ -753,13 +780,14 @@ function saveState(dirtyKeys){
 }
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
-const ACRONYMS = new Set('FTCA IIED NIED UCC IRAC CREAC CRAC FIRAC CRUPAC MPC FRCP FRE FRAP ABA MRPC ADR NLRA ADA ADEA FMLA OSHA EPA FDA FTC SEC SCOTUS CISG JNOV JMOL TRO LLC LLP CERCLA RICO ERISA HIPAA FOIA APA UCMJ JAG MBE MPRE UBE BFP POA DUI DWI'.split(' '));
-const APP_VERSION = '2026-12-27';
+const ACRONYMS = new Set('FTCA IIED NIED RPP UCC IRAC CREAC CRAC FIRAC CRUPAC MPC FRCP FRE FRAP ABA MRPC ADR NLRA ADA ADEA FMLA OSHA EPA FDA FTC SEC SCOTUS CISG JNOV JMOL TRO LLC LLP CERCLA RICO ERISA HIPAA FOIA APA UCMJ JAG MBE MPRE UBE BFP POA DUI DWI'.split(' '));
+const APP_VERSION = '2026-12-31';
 const MODEL_MAIN = 'claude-sonnet-4-6';          // notes, terms, templates, grading: anywhere accuracy matters most
 const MODEL_FAST = 'claude-haiku-4-5-20251001';  // practice material and lessons
 // If Anthropic retires one of these, the app switches to its successor by itself instead of failing everywhere.
 const MODEL_SUCCESSOR = { 'claude-sonnet-4-6': 'claude-sonnet-5-6', 'claude-haiku-4-5-20251001': 'claude-haiku-5-5' };
 const __retired = new Set();
+const PLAIN_STYLE = 'Write like a clear, plain-spoken person. In your own wording, do not use em dashes, or these words: delve, leverage, foster, underscore, pivotal, crucial, robust, seamless, comprehensive, tapestry, landscape, realm, testament, furthermore, moreover, additionally. Avoid "not just X, but Y", stock phrases such as "it is worth noting" and "in conclusion", and closing lines that repeat what was said. Name the exact uncertainty instead of hedging. None of this applies to quotations, the professor\'s wording, definitions, statutes, or names: copy those exactly. Follow the output format the message asks for.';
 // Every call to the Anthropic API goes through here. A busy or briefly unreachable service (429, 5xx, 529, dropped connection) is
 // retried a few times with a pause before the student ever sees an error; a real error (bad key, bad request) is passed straight back.
 (function(){
@@ -777,6 +805,7 @@ const __retired = new Set();
         opts = { ...opts, body: JSON.stringify(b) };
       }catch(e){}
     };
+    if(opts && opts.body) try{ const b0 = JSON.parse(opts.body); if(!b0.system){ b0.system = PLAIN_STYLE; opts = { ...opts, body: JSON.stringify(b0) }; } }catch(e){}
     if(opts && __retired.size) swapModel();
     for(let attempt = 0; ; attempt++){
       try{
@@ -801,8 +830,9 @@ let state = loadState();
 // Persists the term-capitalization migration (see loadState) back to storage
 // immediately, rather than leaving it as an in-memory-only fix that would otherwise
 // need to "re-heal" on every single load without ever actually being saved.
+Object.keys(state.deletedTerms || {}).forEach(k => { if(/^\d+$/.test(k)) delete state.deletedTerms[k]; });
 snapCourseDocs();
-saveState(['lectures', 'customTerms']);
+saveState(['lectures', 'customTerms', 'deletedTerms']);
 let ui = {
   activeCourse: state.courses.find(c => !c.archived)?.id || null,
   search: '',
@@ -835,7 +865,16 @@ function render(){
 function renderSidebar(){
   const activeCourses = state.courses.filter(c => !c.archived);
   const archivedCourses = state.courses.filter(c => c.archived);
+  const cur = ui.showDashboard ? '__dash__' : (ui.activeCourse || '__dash__');
   return `
+  <div class="m-bar">
+    <select id="mCourse" aria-label="Class">
+      ${activeCourses.map(c => `<option value="${c.id}" ${cur === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+      <optgroup label="Everything"><option value="__dash__" ${cur === '__dash__' ? 'selected' : ''}>All classes at a glance</option><option value="__master__" ${cur === '__master__' ? 'selected' : ''}>Master Dictionary</option><option value="__barprep__" ${cur === '__barprep__' ? 'selected' : ''}>Bar Prep</option></optgroup>
+      <optgroup label="Manage"><option value="__add__">+ Add a class</option>${archivedCourses.map(c => `<option value="__un__${c.id}">Bring back ${escapeHtml(c.name)}</option>`).join('')}</optgroup>
+    </select>
+    <button id="mSettings" aria-label="Settings">&#9881;</button>
+  </div>
   <div class="sidebar">
     <div class="brand">
       <div class="display">The Docket</div>
@@ -854,10 +893,7 @@ function renderSidebar(){
       const count = state.lectures.filter(l => l.courseId === c.id).length;
       return `<div class="course-tab ${ui.activeCourse===c.id?'active':''}" data-course="${c.id}">
         <span class="name">${escapeHtml(c.name)}</span>
-        <span class="count">${count} ${count===1?'entry':'entries'}</span>
-        <div style="margin-top:8px;text-align:right;">
-          <button class="archive-course-btn mono" data-course-archive="${c.id}" title="Archive course" style="font-size:9px;color:var(--ink-soft);background:none;border:1px solid var(--rule);padding:2px 8px;cursor:pointer;">Archive</button>
-        </div>
+        <span class="count">${count} class${count===1?'':'es'} and documents</span>
       </div>`;
     }).join('')}
     <div class="add-course" id="addCourseBtn">+ add course</div>
@@ -1085,6 +1121,216 @@ function renderBarSubjectLinkModal(subjectId){
   });
 }
 
+/* ============ HOME: one class at a time, four tabs ============ */
+const HOME_TABS = [['classes', 'Classes'], ['notes', 'Notes'], ['write', 'Write'], ['practice', 'Practice']];
+function homeTab(){ let t = ui.homeTab; if(!t){ try{ t = localStorage.getItem('docket:homeTab'); }catch(e){} } return HOME_TABS.some(x => x[0] === t) ? t : 'classes'; }
+function toolRow(id, name, about, count){
+  return `<button class="tool-row" id="${id}"><span><b>${escapeHtml(name)}</b><small>${escapeHtml(about)}</small></span>${count ? `<em>${escapeHtml(String(count))}</em>` : ''}</button>`;
+}
+function moreTools(key, rows){
+  return rows ? `<details class="more-tools" data-more="${key}" ${ui.moreOpen && ui.moreOpen[key] ? 'open' : ''}><summary>More tools</summary><div class="tool-list">${rows}</div></details>` : '';
+}
+function homeTabHtml(tab, courseId){
+  const kind = courseKindOf(courseId), doc = (state.courseDocs || {})[courseId] || {}, way = profWay(courseId);
+  const who = way.professor ? 'Professor ' + way.professor.replace(/^(prof(essor)?\.?|dr\.?)\s+/i, '') : 'this professor';
+  if(tab === 'notes'){
+    const cases = buildCaseLawIndex(courseId).length;
+    return `<div class="tool-list">
+      ${toolRow('openOutline', 'Outline', 'The whole class by topic, with charts and maps', doc.outline ? '' : 'Not made yet')}
+      ${toolRow('openDictionary', 'Dictionary', 'Terms and definitions, in the professor\u2019s words where possible', buildDictionary(courseId).length || '')}
+      ${toolRow('openRuleBank', 'Rule Bank', 'Rules only: elements, remedies, defenses', doc.ruleBank ? '' : 'Not made yet')}
+      ${toolRow('openCaseLaw', 'Cases', 'Every case discussed in class', cases || '')}
+      ${toolRow('openProfessorTips', 'Professor Tips', 'What was said about exams and grading', doc.tips ? '' : 'Not made yet')}
+    </div>${moreTools('notes', toolRow('openPolicyNotes', 'Policy Notes', 'Why the rules exist') + (kind === 'lrw' ? '' : toolRow('openCitationGuide', 'Citation Guide', 'How to cite cases and statutes')))}`;
+  }
+  if(tab === 'write'){
+    const set = profWaySet(way), n = getCoursePack(courseId).entries.length;
+    return `<button class="way-card" id="openProfWay"><b>How ${escapeHtml(who)} wants it</b><small>${set
+        ? escapeHtml([way.essay && way.essay.length ? 'Essay: ' + way.essay.map(x => x.name).join(', ') : '', way.brief && way.brief.length ? 'Brief: ' + way.brief.join(', ') : ''].filter(Boolean).join('. ') || 'Saved')
+        : 'Not set yet. Save the brief headings and essay structure for this class, and the rest of the app follows them.'}</small></button>
+    <div class="tool-list">
+      ${toolRow('openCaseBriefs', 'Case Briefs', 'Your briefs, under this class\u2019s headings')}
+      ${toolRow('openEssayFormulaTab', 'Essay Templates', 'The structure, then a fill-in template for each issue', n || '')}
+      ${kind === 'lrw' ? toolRow('openBriefMemoGuide', 'Memo and FIHRR Guide', 'Office memo and case illustration, part by part') + toolRow('openCitationGuide', 'Citation Guide', 'How to cite cases and statutes') : ''}
+      ${toolRow('openWritingFeedback', 'Check My Writing', 'Paste an answer or draft and see what is missing')}
+    </div>${moreTools('write', toolRow('openTemplates', 'Copy a Template', 'Every formula as plain text to paste') + toolRow('openFiracGuide', 'FIRAC Method', kind === 'other' ? 'A general method, if this class has none of its own' : 'Facts, issue, rule, analysis, conclusion') + (kind === 'lrw' ? '' : toolRow('openBriefMemoGuide', 'Memo and FIHRR Guide', 'From Legal Research & Writing')))}`;
+  }
+  if(tab === 'practice'){
+    const q = buildStudyQueue(courseId, false, 'term'), due = q.filter(x => x.isDue).length;
+    return `${q.length ? `<button class="btn study-now" id="studyNow">Study 10 cards now</button><div class="help" style="text-align:center;margin:6px 0 14px;">${due ? due + ' due for review, then new terms from your latest classes' : 'New terms from your latest classes'}</div>` : '<div class="help" style="margin-bottom:14px;">Cards appear here once this class has terms in its Dictionary.</div>'}
+    <div class="tool-list">
+      ${toolRow('openDecks', 'Flashcards', 'Pick a deck and how to be tested')}
+      ${toolRow('openPractice', 'Practice Question', 'A short fact pattern, graded')}
+      ${toolRow('openExamPlaybook', 'Exam Playbook', 'Your exam sheet, and timed essays graded against it')}
+    </div>${moreTools('practice', toolRow('openIssueSpotting', 'Issue Spotting', 'Learn to see the issue in the facts') + toolRow('openRuleSynthesis', 'Rule Synthesis', 'Build one rule from several cases') + toolRow('openUseIt', 'When to Use It', 'Which rule fits which facts'))}`;
+  }
+  return '';
+}
+// A recorder names files by date (Torts 20261019.m4a). That is the class date even when the upload happens after midnight.
+function dateFromName(n){ const m = String(n || '').match(/(20\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?!\d)/); const d = m && `${m[1]}-${m[2]}-${m[3]}`; return d && d <= todayStr() && !isNaN(new Date(d + 'T00:00:00')) ? d : ''; }
+function niceDate(d){
+  const x = new Date(String(d || '') + 'T00:00:00');
+  return isNaN(x) ? '' : x.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
+// "Torts 20261028" says nothing the date does not; a real title is kept.
+function lectureName(l){
+  const t = String(l.title || '').trim(), c = (state.courses.find(x => x.id === l.courseId) || {}).name || '';
+  const left = t.replace(/\d{6,8}(_\d+)?/g, '').replace(/[\s_\-.]+/g, ' ').trim();
+  return (!left || c.toLowerCase().startsWith(left.toLowerCase()) || left.toLowerCase() === 'lrw') ? (niceDate(l.date) || t || 'Untitled') : t;
+}
+function lectureTopics(l){
+  const seen = new Set(), out = [];
+  for(const t of (l.keyTerms || [])){
+    const n = String(t && t.term || '').replace(/\([^)]*\)/g, '').trim(), k = n.toLowerCase();
+    if(!n || seen.has(k) || n.length > 34) continue;
+    seen.add(k); out.push(n);
+    if(out.length === 4) break;
+  }
+  return out.join(' \u00b7 ');
+}
+function openDecksModal(){
+  const cid = ui.activeCourse, overlay = document.createElement('div');
+  const stat = (deck, src) => { const q = buildStudyQueue(cid, false, deck, src); return q.length ? `${q.filter(x => x.isDue).length} due, ${q.filter(x => x.isNew).length} new` : 'Empty'; };
+  overlay.className = 'overlay';
+  overlay.innerHTML = `<div class="modal"><div class="modal-head"><h2>Flashcards</h2><button class="modal-close" id="dkClose">&times;</button></div><div class="modal-body"><div class="tool-list">
+    ${toolRow('dkTerm', 'Dictionary terms', 'The main deck', stat('term'))}
+    ${toolRow('dkCase', 'Case holdings', 'Issue and holding for each case', stat('case'))}
+    ${toolRow('dkOutline', 'Outline cards', 'Made from your outline', stat('outline', 'outline'))}
+    ${toolRow('dkRule', 'Rule Bank cards', 'Made from your rule bank', stat('outline', 'rulebank'))}
+    ${toolRow('dkContrast', 'Look-alike pairs', 'Two rules that get mixed up, side by side', getContrastCards(cid).length || '')}
+  </div></div></div>`;
+  document.body.appendChild(overlay);
+  const go = (id, fn) => { overlay.querySelector(id).onclick = () => { overlay.remove(); fn(); }; };
+  overlay.querySelector('#dkClose').onclick = () => overlay.remove();
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.remove(); });
+  go('#dkTerm', () => renderStudySetupModal('term')); go('#dkCase', () => renderStudySetupModal('case'));
+  go('#dkOutline', () => renderOutlineFlashcardsModal('outline')); go('#dkRule', () => renderOutlineFlashcardsModal('rulebank')); go('#dkContrast', () => renderContrastCardsModal());
+}
+function studyNow(){
+  const q = buildStudyQueue(ui.activeCourse, false, 'term');
+  const fresh = q.filter(x => x.isNew).sort((a, b) => dictCreatedAtMs(b.createdAt) - dictCreatedAtMs(a.createdAt));
+  const batch = q.filter(x => x.isDue).concat(fresh).slice(0, 10);
+  if(batch.length) renderStudySessionModal(batch, Math.max(0, q.length - batch.length), true, 'term', ['self'], 'forward', 'definition', false);
+}
+
+/* ============ HOW THIS PROFESSOR WANTS IT (one per class) ============ */
+// Every professor teaches briefs, essays and exams a little differently. What is saved here belongs to one class only and steers the brief
+// notebook, the essay screen, and every AI prompt that writes or grades for that class.
+function profWay(courseId){ return (((state.courseDocs || {})[courseId]) || {}).profWay || {}; }
+function profWaySet(w){ return !!((w.brief && w.brief.length) || (w.essay && w.essay.length) || w.exam || w.rules); }
+function briefFieldsFor(courseId){
+  const w = profWay(courseId);
+  return (w.brief && w.brief.length) ? w.brief : (state.settings.briefTemplateFields || []);
+}
+// A brief keeps showing whatever was written in it, even after the class's headings change.
+function blockFieldLabels(block, courseId){
+  const want = briefFieldsFor(courseId), norm = new Set(want.map(normalizeFieldLabel));
+  return want.concat(Object.keys(block.fields || {}).filter(k => String(block.fields[k] || '').trim() && !norm.has(normalizeFieldLabel(k))));
+}
+function essayWayText(w){ return (w.essay || []).map((x, i) => (i + 1) + '. ' + x.name + (x.what ? ': ' + x.what : '')).join('\n'); }
+function profWayPrompt(courseId){
+  const w = profWay(courseId || ui.activeCourse);
+  if(!profWaySet(w)) return '';
+  return `
+
+HOW THIS PROFESSOR WANTS IT (saved by the student for this class; follow it over any general method, and grade against it):
+${w.essay && w.essay.length ? 'Essay structure, in order:\n' + essayWayText(w) + '\n' : ''}${w.brief && w.brief.length ? 'Case brief headings: ' + w.brief.join(', ') + '\n' : ''}${w.exam ? 'Exams and assignments: ' + w.exam + '\n' : ''}${w.rules ? 'Other rules: ' + w.rules + '\n' : ''}`;
+}
+function parseEssayWay(t){ return String(t || '').split('\n').map(l => l.replace(/^\s*(?:\d+[.)]|[-*])\s*/, '').trim()).filter(Boolean).map(l => { const m = l.match(/^([^:]{1,60}):\s*(.+)$/); return m ? { name: m[1].trim(), what: m[2].trim() } : { name: l, what: '' }; }); }
+async function findProfWay(courseId, apiKey, onProgress){
+  const course = state.courses.find(c => c.id === courseId), lecs = state.lectures.filter(l => l.courseId === courseId);
+  const tips = (((state.courseDocs || {})[courseId]) || {}).tips || '';
+  const RX = /\b(case briefs?|brief (?:the|your|a|each)|briefing|irac|firac|creac|crac|crupac|fihrr|essay|exam|quiz|midterm|final|memo|topic sentence|paragraph|conclusion|rule statement|points|rubric|grad(?:e|ed|ing)|closed book|open book|word limit|page limit)\b/gi;
+  let used = 0; const ex = [];
+  lecs.slice().sort((a, b) => (/(syllab|rubric|instruction|assignment|policy)/i.test(b.title || '') - /(syllab|rubric|instruction|assignment|policy)/i.test(a.title || '')) || (a.date || '').localeCompare(b.date || '')).forEach(l => {
+    const t = String(l.transcript || ''), spans = []; let m; RX.lastIndex = 0;
+    if(/(syllab|rubric|instruction|assignment|policy)/i.test(l.title || '')) spans.push([0, Math.min(t.length, 40000)]);
+    while((m = RX.exec(t)) && spans.length < 60){ const a = Math.max(0, m.index - 250), b = Math.min(t.length, m.index + 450); const last = spans[spans.length - 1]; if(last && a <= last[1]) last[1] = Math.max(last[1], b); else spans.push([a, b]); }
+    let txt = spans.map(x => t.slice(x[0], x[1])).join(' [...] ').slice(0, 40000);
+    if(txt && used < 260000){ txt = txt.slice(0, 260000 - used); used += txt.length; ex.push(`FROM "${l.title || 'class'}" (${l.date || ''}):\n${txt}`); }
+  });
+  const prompt = `Below are passages from "${course ? course.name : 'a law class'}" where the professor may explain how they want work done. Find ONLY what this professor actually told the class to do. Do not fill gaps with general law school advice; leave a field empty if the class material does not say.
+
+${tips ? 'EXAM TIPS ALREADY COLLECTED:\n' + tips + '\n\n' : ''}${ex.join('\n\n')}
+
+Return ONLY a JSON object, no markdown fences:
+{ "brief": ["the headings of a case brief as this professor wants them, in order"],
+  "essay": [ { "name": "part of an essay answer, in order", "what": "what goes in it, in one short sentence" } ],
+  "exam": "format, timing and what is graded on quizzes, exams or assignments, in plain sentences",
+  "rules": "other requirements for written work: citation, wording, things never to do",
+  "evidence": [ { "field": "brief|essay|exam|rules", "quote": "a short passage copied word for word that shows it" } ] }`;
+  const r = JSON.parse(extractJSON(await fetchClaudeStreamWithProgress({ model: MODEL_MAIN, max_tokens: 8000, temperature: 0, messages: [{ role: 'user', content: prompt }] }, apiKey, 3500, onProgress)));
+  const src = courseSource(courseId), list = (v) => (Array.isArray(v) ? v : []);
+  return {
+    brief: list(r.brief).map(x => String(x).trim()).filter(Boolean),
+    essay: list(r.essay).filter(x => x && x.name).map(x => ({ name: String(x.name).trim(), what: String(x.what || '').trim() })),
+    exam: String(r.exam || '').trim(), rules: String(r.rules || '').trim(),
+    evidence: list(r.evidence).filter(x => x && x.quote && inSource(x.quote, src)).map(x => ({ field: x.field, quote: String(x.quote) })),
+  };
+}
+function renderProfWayModal(){
+  const cid = ui.activeCourse, course = state.courses.find(c => c.id === cid), w = profWay(cid);
+  const others = state.courses.filter(c => c.id !== cid && profWaySet(profWay(c.id)));
+  const overlay = document.createElement('div'); overlay.className = 'overlay';
+  overlay.innerHTML = `<div class="modal"><div class="modal-head"><h2>How this professor wants it</h2><button class="modal-close" id="pwClose">&times;</button></div>
+  <div class="modal-body">
+    <div class="help" style="margin-top:0;">This belongs to ${escapeHtml(course ? course.name : 'this class')} only. Case briefs, essay templates, practice and grading for this class all follow it.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;"><button class="btn" id="pwFind">Find it in my class material</button>${others.length ? `<select id="pwCopy" style="flex:1 1 150px;"><option value="">Copy from another class...</option>${others.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</select>` : ''}</div>
+    <div id="pwMsg"></div>
+    <label>Class name</label><input type="text" id="pwName" value="${escapeAttr(course ? course.name : '')}">
+    <label>Professor</label><input type="text" id="pwProf" value="${escapeAttr(w.professor || '')}" placeholder="Last name">
+    <label>Case brief headings (one per line)</label><textarea id="pwBrief" rows="5" placeholder="${escapeAttr((state.settings.briefTemplateFields || []).join('\n'))}">${escapeHtml((w.brief || []).join('\n'))}</textarea>
+    <label>Essay structure (one part per line, in order)</label><textarea id="pwEssay" rows="6" placeholder="Issue: name the claim and the parties&#10;Rule: define it&#10;Analysis: one paragraph per element&#10;Conclusion: say who wins">${escapeHtml((w.essay || []).map(x => x.name + (x.what ? ': ' + x.what : '')).join('\n'))}</textarea>
+    <label>Exams and assignments</label><textarea id="pwExam" rows="3" placeholder="Format, time limit, what is graded">${escapeHtml(w.exam || '')}</textarea>
+    <label>Other rules</label><textarea id="pwRules" rows="3" placeholder="Citation style, words to avoid, page limits">${escapeHtml(w.rules || '')}</textarea>
+    <button class="btn ghost" id="pwArchive" style="margin-top:22px;">Archive this class</button>
+  </div>
+  <div class="modal-foot"><button class="btn ghost" id="pwCancel">Cancel</button><button class="btn" id="pwSave">Save</button></div></div>`;
+  document.body.appendChild(overlay);
+  const $ = (x) => overlay.querySelector('#' + x), close = () => overlay.remove(), msg = (h, bad) => { $('pwMsg').innerHTML = `<div class="${bad ? 'err-box' : 'help'}" style="font-size:13px;">${h}</div>`; };
+  $('pwClose').onclick = $('pwCancel').onclick = close;
+  overlay.addEventListener('click', e => { if(e.target === overlay) close(); });
+  const fill = (r) => { let n = 0; const put = (id, v) => { if(v && !$(id).value.trim()){ $(id).value = v; n++; } }; put('pwBrief', (r.brief || []).join('\n')); put('pwEssay', (r.essay || []).map(x => x.name + (x.what ? ': ' + x.what : '')).join('\n')); put('pwExam', r.exam); put('pwRules', r.rules); return n; };
+  if($('pwCopy')) $('pwCopy').onchange = (e) => { if(e.target.value){ const n = fill(profWay(e.target.value)); msg(n ? 'Copied into the empty boxes. Change what is different here, then save.' : 'Nothing copied: the boxes already have text. Clear a box first to replace it.'); } };
+  $('pwFind').onclick = async () => {
+    if(!state.settings.anthropicKey){ msg('Add an Anthropic API key in Settings first.', true); return; }
+    if(!state.lectures.some(l => l.courseId === cid)){ msg('Add a class recording or the syllabus first, then try again.', true); return; }
+    const b = $('pwFind'); b.disabled = true; const { update, cleanup } = showDeterminateBar(b, 'Reading your class material');
+    try{
+      const r = await findProfWay(cid, state.settings.anthropicKey, update), n = fill(r);
+      msg((n ? `Filled ${n} empty box${n === 1 ? '' : 'es'}. Read them over, fix anything wrong, then save.` : 'Nothing new found in your class material.') + (r.evidence.length ? `<details style="margin-top:8px;"><summary style="cursor:pointer;">Where it was said in class (${r.evidence.length})</summary>${r.evidence.map(x => `<div style="margin-top:8px;">&ldquo;${escapeHtml(x.quote)}&rdquo;</div>`).join('')}</details>` : ''));
+    }catch(e){ msg('Could not read it: ' + escapeHtml(e.message), true); }
+    cleanup(); b.disabled = false;
+  };
+  $('pwArchive').onclick = () => {
+    if(!confirm('Archive this class? It moves out of your list. Nothing is deleted, and you can bring it back from the class menu.')) return;
+    course.archived = true; course.updatedAt = Date.now(); saveState(['courses']); close();
+    ui.activeCourse = (state.courses.find(x => !x.archived) || {}).id || null; ui.showDashboard = !ui.activeCourse; render(); trySync();
+  };
+  $('pwSave').onclick = () => {
+    const name = $('pwName').value.trim();
+    if(course && name && name !== course.name){ course.name = name; course.updatedAt = Date.now(); saveState(['courses']); }
+    savePlaybookField(cid, 'profWay', { professor: $('pwProf').value.trim(), brief: $('pwBrief').value.split('\n').map(x => x.trim()).filter(Boolean), essay: parseEssayWay($('pwEssay').value), exam: $('pwExam').value.trim(), rules: $('pwRules').value.trim() });
+    close(); render(); trySync();
+  };
+}
+function trySync(){ if(state.settings.githubToken) syncNow().catch(e => console.error(e)); }
+
+// Everything said or handed out in a class, normalized once, for checking that a "quote" is real.
+const __srcCache = {};
+function courseSource(courseId){
+  const ls = state.lectures.filter(l => l.courseId === courseId), key = ls.map(l => l.id + (l.transcript || '').length).join();
+  const c = __srcCache[courseId];
+  if(c && c.key === key) return c.src;
+  const src = ' ' + ls.map(l => normalizeForQuote(l.transcript)).join(' | ') + ' ';
+  __srcCache[courseId] = { key, src };
+  return src;
+}
+function inSource(q, src){ const p = String(q).split(/\s*(?:\.\.\.|\u2026|\[[^\]]*\])\s*/).map(normalizeForQuote).filter(Boolean); return !!p.length && p.every(x => src.includes(' ' + x + ' ')); }
+function caseQuoteHtml(courseId, q){
+  return inSource(q, courseSource(courseId)) ? `<div class="transcript-body" style="max-height:none;font-style:italic;">&ldquo;${escapeHtml(q)}&rdquo;</div>`
+    : `<div class="transcript-body" style="max-height:none;"><b>Paraphrase, not an exact quote:</b> ${escapeHtml(q)}</div>`;
+}
 function renderMain(){
   if(ui.showDashboard) return renderDashboardView();
   if(ui.activeCourse === '__master__') return renderMasterDictionaryView();
@@ -1095,78 +1341,35 @@ function renderMain(){
   if(q){
     lectures = state.lectures.filter(l =>
       (l.title||'').toLowerCase().includes(q) ||
+      (l.keyPoints||'').toLowerCase().includes(q) ||
+      (l.caseLaw||[]).some(c => (c.name||'').toLowerCase().includes(q)) ||       // transcripts mishear names; the case list has them right
+      (l.keyTerms||[]).some(t => (t.term||'').toLowerCase().includes(q)) ||
       (l.transcript||'').toLowerCase().includes(q) ||
       (l.summary||'').toLowerCase().includes(q)
     );
   }
   lectures = lectures.slice().sort((a,b) => (b.date||'').localeCompare(a.date||''));
-
+  const tab = homeTab(), LIMIT = 10, shown = (q || ui.allLectures) ? lectures : lectures.slice(0, LIMIT);
+  const list = lectures.length === 0 ? `
+        <div class="empty">
+          <div class="display">${q ? 'Nothing found' : 'Start with your first class'}</div>
+          <div>${q ? 'Try a different search term.' : 'Add a recording, or upload the syllabus as a document. Then open Write and save how this professor wants briefs and essays.'}</div>
+        </div>` : `
+        <div class="docket-list">${shown.map(l => renderEntry(l, q)).join('')}</div>
+        ${shown.length < lectures.length ? `<button class="btn ghost" id="allLectures" style="width:100%;margin-top:12px;">Show all ${lectures.length}</button>` : ''}`;
   return `
   <div class="main">
     <div class="topbar">
-      <div>
-        <h1>${q ? 'Search results' : escapeHtml(course ? course.name : 'All courses')}</h1>
-        <div class="sub">${q ? escapeHtml(ui.search) : (state.settings.mode==='local' ? 'Local transcription mode' : 'Cloud transcription mode')}</div>
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <div class="searchwrap">
-          <span class="icon">&#9906;</span>
-          <input type="text" id="searchInput" placeholder="Search all transcripts..." value="${escapeAttr(ui.search)}" />
-        </div>
-        ${state.settings.githubToken ? `<button class="btn ghost" id="quickSyncBtn" title="${state.settings.lastSync ? 'Last synced ' + new Date(state.settings.lastSync).toLocaleString() : 'Not synced yet'}">&#8635; Sync</button>` : ''}
-        <button class="btn ghost" id="newDocBtn">+ Upload Document</button>
-        <button class="btn" id="newLectureBtn">+ New Recording</button>
+      <h1>${escapeHtml(course ? course.name : 'All courses')}</h1>
+      <div class="top-actions">
+        <button class="btn" id="newLectureBtn">+ Recording</button>
+        <button class="btn ghost" id="newDocBtn">+ Document</button>
+        ${state.settings.githubToken ? `<button class="btn ghost" id="quickSyncBtn" title="${state.settings.lastSync ? 'Last synced ' + new Date(state.settings.lastSync).toLocaleString() : 'Not synced yet'}">Sync</button>` : ''}
       </div>
     </div>
-    ${ui.activeCourse && !q ? `
-    <div class="ref-strip">
-      <span class="ref-strip-label">Course reference</span>
-      <div class="ref-group-label">Prep before class</div>
-      <div class="ref-tabs">
-        <button class="ref-tab" id="openCaseBriefs"><span class="ref-tab-icon">&#9998;</span>Case Briefs</button>
-        <button class="ref-tab" id="openFiracGuide"><span class="ref-tab-icon">&#9998;</span>FIRAC Method</button>
-        <button class="ref-tab" id="openEssayFormulaTab"><span class="ref-tab-icon">&#9998;</span>Essay Writing Formula</button>
-        <button class="ref-tab" id="openBriefMemoGuide"><span class="ref-tab-icon">&#9998;</span>FIHRR &amp; Memo Guide</button>
-        <button class="ref-tab" id="openTemplates"><span class="ref-tab-icon">&#9783;</span>Templates</button>
-      </div>
-      <div class="ref-group-label">Study &amp; review</div>
-      <div class="ref-tabs">
-        <button class="ref-tab" id="openDictionary"><span class="ref-tab-icon">&sect;</span>Dictionary</button>
-        <button class="ref-tab" id="openOutlineFlashcards"><span class="ref-tab-icon">&sect;</span>Outline Cards</button>
-        <button class="ref-tab" id="openRuleBankFlashcards"><span class="ref-tab-icon">&sect;</span>Rule Bank Cards</button>
-        <button class="ref-tab" id="openContrastCards"><span class="ref-tab-icon">&#8644;</span>Contrast Cards</button>
-        <button class="ref-tab" id="openCaseLaw"><span class="ref-tab-icon">&#9878;</span>Case Law</button>
-      </div>
-      <div class="ref-group-label">Reference documents</div>
-      <div class="ref-tabs">
-        <button class="ref-tab" id="openOutline"><span class="ref-tab-icon">&#9776;</span>Outline</button>
-        <button class="ref-tab" id="openRuleBank"><span class="ref-tab-icon">&#9873;</span>Rule Bank</button>
-        <button class="ref-tab" id="openPolicyNotes"><span class="ref-tab-icon">&#9737;</span>Policy Notes</button>
-        <button class="ref-tab" id="openProfessorTips"><span class="ref-tab-icon">&#128172;</span>Professor Tips</button>
-        <button class="ref-tab" id="openCitationGuide"><span class="ref-tab-icon">&#167;</span>Citation Guide</button>
-      </div>
-      <div class="ref-group-label">Build exam skills</div>
-      <div class="ref-tabs">
-        <button class="ref-tab" id="openPractice"><span class="ref-tab-icon">&#9998;</span>Practice</button>
-        <button class="ref-tab" id="openWritingFeedback"><span class="ref-tab-icon">&#9997;</span>Writing Feedback</button>
-        <button class="ref-tab" id="openIssueSpotting"><span class="ref-tab-icon">&#128269;</span>Issue Spotting</button>
-        <button class="ref-tab" id="openRuleSynthesis"><span class="ref-tab-icon">&#8776;</span>Rule Synthesis</button>
-        <button class="ref-tab" id="openExamPlaybook"><span class="ref-tab-icon">&#9733;</span>Exam Playbook</button>
-        <button class="ref-tab" id="openUseIt"><span class="ref-tab-icon">&#9873;</span>When to Use It</button>
-      </div>
-    </div>
-    ` : ''}
+    <div class="home-tabs" role="tablist">${HOME_TABS.map(x => `<button role="tab" aria-selected="${tab === x[0]}" data-home="${x[0]}">${x[1]}</button>`).join('')}</div>
     <div class="content">
-      ${lectures.length === 0 ? `
-        <div class="empty">
-          <div class="display">${q ? 'Nothing found' : 'No entries yet'}</div>
-          <div>${q ? 'Try a different search term.' : 'Upload a class recording to begin the docket for this course.'}</div>
-        </div>
-      ` : `
-        <div class="docket-list">
-          ${lectures.map(l => renderEntry(l, q)).join('')}
-        </div>
-      `}
+      ${tab === 'classes' ? `<div class="searchwrap" style="max-width:none;margin-bottom:14px;"><span class="icon">&#9906;</span><input type="text" id="searchInput" placeholder="Search every class..." value="${escapeAttr(ui.search)}" /></div>${list}` : homeTabHtml(tab, ui.activeCourse)}
     </div>
   </div>`;
 }
@@ -1180,16 +1383,16 @@ function docketNumber(lecture){
 }
 
 function renderEntry(l, q){
-  const statusClass = l.status === 'ready' ? 'ready' : (l.status === 'error' ? 'error' : 'working');
-  const statusText = l.status === 'ready' ? 'Transcribed' : (l.status === 'error' ? 'Failed' : 'Processing');
+  const busy = l.status !== 'ready', topics = lectureTopics(l), name = lectureName(l), date = niceDate(l.date);
+  const cn = q ? (state.courses.find(c => c.id === l.courseId) || {}).name || '' : '';
   return `
   <div class="entry" data-lecture="${l.id}">
-    <div>
-      <div class="num">${docketNumber(l)}${q ? ' &middot; ' + escapeHtml(state.courses.find(c=>c.id===l.courseId)?.name || '') : ''}</div>
-      <div class="title">${escapeHtml(l.title || 'Untitled recording')}</div>
-      <div class="meta">${l.date || ''}${l.durationLabel ? ' &middot; ' + l.durationLabel : ''}</div>
+    <div style="min-width:0;">
+      <div class="title">${escapeHtml(name)}</div>
+      ${topics ? `<div class="topics">${escapeHtml(topics)}</div>` : ''}
+      <div class="meta">${escapeHtml([cn, name === date ? '' : date, l.durationLabel || ''].filter(Boolean).join(' \u00b7 '))}</div>
     </div>
-    <div class="status ${statusClass}">${statusText}</div>
+    ${busy ? `<div class="status ${l.status === 'error' ? 'error' : 'working'}">${l.status === 'error' ? 'Failed' : 'Processing'}</div>` : ''}
   </div>`;
 }
 
@@ -1248,6 +1451,7 @@ function renderUploadModal(){
   fFile.onchange = () => {
     if(fFile.files[0]){
       filePick.textContent = fFile.files[0].name;
+      const fd = dateFromName(fFile.files[0].name); if(fd) document.getElementById('fDate').value = fd;
       filePick.classList.add('has-file');
     }
   };
@@ -1299,6 +1503,7 @@ function renderUploadModal(){
     if(!file){ errEl.innerHTML = `<div class="err-box">Choose a file first.</div>`; return; }
     if(chosenMode==='cloud' && !state.settings.deepgramKey){ errEl.innerHTML = `<div class="err-box">Add a Deepgram API key in Settings, or switch to Local mode.</div>`; return; }
 
+    if(state.settings.mode !== chosenMode){ state.settings.mode = chosenMode; saveState(['settings']); }   // next time starts with the same choice
     document.getElementById('startTranscribe').disabled = true;
     document.getElementById('cancelUpload').disabled = true;
 
@@ -1655,8 +1860,8 @@ function renderSettingsModal(){
         </div>
         <div class="help" style="margin-top:8px;">When set to review, you'll get a checklist after each generation to approve or skip newly detected terms before any are added to your dictionary.</div>
 
-        <label style="margin-top:24px;border-top:1px solid var(--rule);padding-top:18px;">Case brief template</label>
-        <div class="help">One field label per line — this is what "Insert case brief template" fills in for you in the Case Briefs notebook.</div>
+        <label style="margin-top:24px;border-top:1px solid var(--rule);padding-top:18px;">Case brief headings for new classes</label>
+        <div class="help">One heading per line. A class with its own headings (Write, then How this professor wants it) uses those instead.</div>
         <textarea id="sBriefTemplate" rows="5" style="margin-top:6px;">${escapeHtml((state.settings.briefTemplateFields||[]).join('\n'))}</textarea>
 
         <label style="margin-top:24px;border-top:1px solid var(--rule);padding-top:18px;">Sync across devices</label>
@@ -1840,7 +2045,7 @@ function renderDetailModal(){
               <div style="font-weight:600;font-size:15px;">${escapeHtml(c.name||'')}</div>
               ${c.citation ? `<div class="mono" style="font-size:11.5px;color:var(--brass);margin:2px 0 6px;">${escapeHtml(c.citation)}</div>` : `<div class="mono" style="font-size:11px;color:var(--ink-soft);margin:2px 0 6px;">Citation not found — search manually.</div>`}
               <div class="summary-body" style="font-size:14.5px;margin:4px 0 6px;">${escapeHtml(c.description||'')}</div>
-              ${c.quote ? `<div class="transcript-body" style="max-height:none;font-style:italic;">&ldquo;${escapeHtml(c.quote)}&rdquo;</div>` : ''}
+              ${c.quote ? caseQuoteHtml(ui.activeCourse, c.quote) : ''}
             </div>
           `).join('')}
         ` : (hasDocs ? `<div class="section-label">2. Case Law Discussed</div><div class="help">No case law identified in this recording.</div>` : '')}
@@ -2227,8 +2432,9 @@ function capitalizeTerm(s){
   const mixed = /[a-z]/.test(trimmed);
   return trimmed.split(' ').map(word => {
     const core = word.replace(/[^A-Za-z]/g, '');
+    if(/^vs?\.?$/i.test(word)) return word.toLowerCase();
     if(ACRONYMS.has(core.toUpperCase()) || (mixed && /^\(?[A-Z]{2,6}\)?[,.]?$/.test(word))) return word.toUpperCase();
-    return word.length ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() : word;
+    return word.length ? word.toLowerCase().replace(/[a-z]/, x => x.toUpperCase()) : word;
   }).join(' ');
 }
 
@@ -4073,7 +4279,8 @@ ${context.dictFull.map(f => '- ' + f.term + (f.definition ? ': ' + f.definition 
 3. Only where neither covers something a complete template needs (a missing element, a nuance that goes with a doctrine the class covered, a connecting step), you may fill the gap from standard general legal knowledge. Keep such additions few, short and conventional, and keep them apart from what the class covered. The app marks them for the student to verify.
 Never let general knowledge replace or contradict a Dictionary or lecture definition.
 
-${cpExistingSummary(context.existingPack)}The goal is plug and play: the student should see, for each doctrine, every element, every nuance the class covered under that element, when to use each nuance, the definition, and a fill-in that connects back to the element so the essay flows. Return one entry per doctrine with:
+${cpExistingSummary(context.existingPack)}${profWayPrompt(context.courseId)}
+The goal is plug and play: the student should see, for each doctrine, every element, every nuance the class covered under that element, when to use each nuance, the definition, and a fill-in that connects back to the element so the essay flows. Return one entry per doctrine with:
 - "title": the doctrine or claim
 - "tag": a short label for where it plugs in (for example "THE CLAIM ITSELF", "A DEFENSE", "A REMEDY", "AN ISSUE TO CHECK FIRST")
 - "text": one or two sentences on when to use it, from the material
@@ -4286,17 +4493,17 @@ function cpWordingLine(e){
 function coursePackEntryHtml(e){
   const items = e.items.map((it, i) => {
     const nu = it.nuances || [];
-    return `<div style="margin-bottom:16px;"><div style="margin-bottom:4px;">${playbookChip(i, it.label || String(i + 1))}</div>
+    return `<details class="cp-el"><summary>${escapeHtml(it.label || 'Part ' + (i + 1))}${nu.length ? ` <span style="font-weight:400;color:var(--ink-soft);">+ ${nu.length} variation${nu.length === 1 ? '' : 's'}</span>` : ''}</summary><div class="es-in">
       ${cpTemplateBox(it.template, it.legend)}
-      ${nu.length ? `<details class="cp-nuances" style="margin-top:8px;"><summary style="cursor:pointer;font-size:12.5px;color:var(--oxblood);font-weight:600;">${nu.length} nuance${nu.length === 1 ? '' : 's'} under this element</summary>${nu.map(cpNuanceHtml).join('')}</details>` : ''}</div>`;
+      ${nu.length ? `<details class="cp-nuances" style="margin-top:8px;"><summary style="cursor:pointer;font-size:12.5px;color:var(--oxblood);font-weight:600;">${nu.length} variation${nu.length === 1 ? '' : 's'}: when the facts are not the ordinary case</summary>${nu.map(cpNuanceHtml).join('')}</details>` : ''}</div></details>`;
   }).join('');
   return `<details class="cp-entry" data-id="${escapeAttr(e.id)}" style="margin-bottom:10px;border:1px solid var(--rule);">
-    <summary style="cursor:pointer;padding:9px 12px;font-family:'Libre Caslon Display',serif;font-size:18px;color:var(--oxblood);">${escapeHtml(e.title)} <span class="mono" style="font-size:10px;color:var(--brass);text-transform:uppercase;letter-spacing:0.6px;margin-left:6px;">${escapeHtml(e.tag)}</span>${e.ai ? cpAiBadge('verify') : ''}</summary>
+    <summary style="cursor:pointer;padding:9px 12px;font-family:'Libre Caslon Display',serif;font-size:18px;color:var(--oxblood);">${escapeHtml(e.title)}${e.ai ? cpAiBadge('verify') : ''}</summary>
     <div style="padding:6px 14px 14px;">
-      ${e.text ? `<div class="pb-usedfor" style="margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--oxblood);background:var(--paper);font-size:13.5px;line-height:1.55;"><span class="mono" style="font-size:10.5px;color:var(--oxblood);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Used for: ${escapeHtml(e.tag)}</span><br>${escapeHtml(e.text)}</div>` : ''}
+      ${e.text ? `<div class="pb-usedfor" style="margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--oxblood);background:var(--paper);font-size:13.5px;line-height:1.55;"><b>When to use it.</b> ${escapeHtml(e.text)}</div>` : ''}
       ${cpWordingLine(e)}
-      ${cpBasicHtml(e.basic, false)}
-      <div class="mono" style="font-size:10px;color:var(--brass);text-transform:uppercase;letter-spacing:0.8px;margin:6px 0;">Element by element, with nuances</div>
+      ${cpBasicHtml(e.basic, true)}
+      <div class="mono" style="font-size:10px;color:var(--brass);text-transform:uppercase;letter-spacing:0.8px;margin:6px 0;">Element by element, for more detail</div>
       ${items}
       ${(e.connections || []).length ? `<div style="margin-top:6px;"><div class="mono" style="font-size:10px;color:var(--brass);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;">Connects to</div>${e.connections.map(c => `<div style="font-size:13.5px;line-height:1.55;">&rarr; ${escapeHtml(c)}${(e.connectionsAi || []).includes(c) ? cpAiBadge('') : ''}</div>`).join('')}</div>` : ''}
       ${(e.notes || []).map(n => `<div style="font-size:13.5px;line-height:1.6;font-style:italic;color:var(--ink-soft);margin-top:4px;">&rarr; ${escapeHtml(n)}</div>`).join('')}
@@ -4549,20 +4756,18 @@ function coursePackBlockHtml(courseId){
         <div class="cp-cover-list" style="max-height:260px;overflow:auto;">${unc.map(d => `<label class="cp-cover-row" data-t="${escapeAttr(d.term.toLowerCase())}" style="display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:13.5px;"><input type="checkbox" class="cp-cover-cb" value="${escapeAttr(d.term)}"><span><b>${escapeHtml(d.term)}</b></span></label>`).join('')}</div>
         <div class="cp-cover-count help" style="margin-top:6px;"></div>
       </div></details>` : '';
-  return `<div class="cp-block" data-course="${escapeAttr(courseId)}" style="margin:22px 0;">
-    <div style="font-family:'Libre Caslon Display',serif;font-size:22px;color:var(--oxblood);border-bottom:2px solid var(--oxblood);padding-bottom:4px;margin-bottom:10px;display:inline-block;">Templates for ${escapeHtml(course ? course.name : 'this course')}</div>
-    <div class="help" style="margin-bottom:10px;">${n ? `${n} template${n === 1 ? '' : 's'} built from your lectures and documents, with each rule&rsquo;s wording pulled live from your Dictionary, so your corrections show up here.` : 'Nothing here yet. Add lectures or documents, then build templates from them. They are written from what your class actually covered, so each course gets its own.'}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-      <button class="btn cp-gen">${n ? 'Add more from new lectures' : 'Build from my lectures & documents'}</button>
-      <button class="btn ghost cp-check" title="The AI looks through your whole Dictionary and the standard issues for this subject, and lists what has no template yet">Check for missing key issues</button>
-      ${unc.length ? `<button class="btn ghost cp-fromdict" title="Builds templates from every Dictionary term that has none yet, using your finalized definitions">Build from Dictionary (${unc.length})</button>` : ''}
-      ${n || pack.basic ? '<button class="btn ghost cp-dl">Download templates (.docx)</button><button class="btn ghost cp-dlh" title="Opens in any browser; print or save as PDF">Download as web page</button><button class="btn ghost cp-consol" title="Asks the AI to find templates that cover the same doctrine and merge them into one">Consolidate overlapping</button><button class="btn ghost cp-clear">Clear all</button>' : ''}
-    </div>
+  const KINDS = [['Claims', t => /claim/i.test(t)], ['Defenses', t => /defen[sc]e/i.test(t)], ['Remedies', t => /remed|damag|liability rule/i.test(t)], ['Issues to check along the way', () => true]];
+  const left = pack.entries.slice(), groups = KINDS.map(([name, f]) => { const g = left.filter(x => f(x.tag || '')); g.forEach(x => left.splice(left.indexOf(x), 1)); return [name, g.sort((x, y) => x.title.localeCompare(y.title))]; }).filter(g => g[1].length);
+  const tools = `<button class="btn ghost cp-check" title="Looks through your whole Dictionary and the standard issues for this subject, and lists what has no template yet">Check for missing key issues</button>
+      ${unc.length ? `<button class="btn ghost cp-fromdict" title="Builds templates from every Dictionary term that has none yet">Build from Dictionary (${unc.length})</button>` : ''}
+      ${n || pack.basic ? '<button class="btn ghost cp-consol" title="Finds templates that cover the same doctrine and merges them">Merge overlapping templates</button><button class="btn ghost cp-dl">Download for Word</button><button class="btn ghost cp-dlh" title="Opens in any browser; print or save as PDF">Download as web page</button><button class="btn ghost cp-clear">Clear all</button>' : ''}`;
+  return `<div class="cp-block" data-course="${escapeAttr(courseId)}">
+    ${n ? '<input type="search" class="cp-search" placeholder="Search templates: a claim, a term, an exception" style="width:100%;margin:0 0 6px;"><div class="cp-search-count help"></div>' : '<div class="help" style="font-size:14px;margin-bottom:10px;">Nothing here yet. Add a few classes, then build templates from what was taught.</div>'}
+    ${cpBasicHtml(pack.basic, false)}
+    <div class="cp-list">${groups.map(([name, g]) => `<div class="cp-group"><div class="cp-kind">${name}</div>${g.map(coursePackEntryHtml).join('')}</div>`).join('')}</div>
+    <div style="margin-top:16px;"><button class="btn cp-gen">${n ? 'Add from new classes' : 'Build from my classes'}</button></div>
+    <details class="more-tools cp-tools" ${ui.cpToolsOpen ? 'open' : ''}><summary>Tools: check, merge, download</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">${tools}</div>${cover}</details>
     <div class="cp-err"></div>
-    ${cover}
-    ${n ? '<input type="search" class="cp-search" placeholder="Search these templates (a term, a tort, a nuance)..." style="width:100%;margin:0 0 6px;"><div class="cp-search-count help" style="margin-bottom:8px;"></div>' : ''}
-    ${cpBasicHtml(pack.basic, true)}
-    <div class="cp-list">${pack.entries.map(coursePackEntryHtml).join('')}</div>
   </div>`;
 }
 // Wires every .cp-block under root. onChange re-renders the host after a change.
@@ -4620,13 +4825,15 @@ function wireCoursePackBlocks(root, onChange){
       refresh();
     }
     // Search across the built templates: terms, torts, nuances, definitions.
+    const tl = block.querySelector('.cp-tools'); if(tl) tl.ontoggle = () => { ui.cpToolsOpen = tl.open; };
     const sq = block.querySelector('.cp-search');
     if(sq){
       const ents = [...block.querySelectorAll('.cp-entry')], sc = block.querySelector('.cp-search-count');
       sq.oninput = () => {
         const v = sq.value.trim().toLowerCase();
         let hits = 0;
-        ents.forEach(e => { const m = !v || e.textContent.toLowerCase().includes(v); e.style.display = m ? '' : 'none'; if(m && v){ hits++; e.open = true; e.querySelectorAll('details').forEach(d => { d.open = d.textContent.toLowerCase().includes(v); }); } else if(!v){ e.open = false; e.querySelectorAll('details').forEach(d => { d.open = false; }); hits++; } });
+        ents.forEach(e => { const m = !v || e.textContent.toLowerCase().includes(v); e.style.display = m ? '' : 'none'; if(m && v){ hits++; e.open = e.querySelector('summary').textContent.toLowerCase().includes(v) || ents.length < 6; e.querySelectorAll('details').forEach(d => { d.open = d.textContent.toLowerCase().includes(v); }); } else if(!v){ e.open = false; e.querySelectorAll('details').forEach(d => { d.open = false; }); hits++; } });
+        block.querySelectorAll('.cp-group').forEach(g => { g.style.display = [...g.querySelectorAll('.cp-entry')].some(x => x.style.display !== 'none') ? '' : 'none'; });
         sc.textContent = v ? hits + ' of ' + ents.length + ' templates match' : '';
       };
     }
@@ -4671,7 +4878,7 @@ function openGuideForOtherCourse(courseId, guideName, builtFor, openAnyway){
   const overlay = document.createElement('div');
   overlay.className = 'overlay';
   overlay.innerHTML = `<div class="modal"><div class="modal-head"><h2>${escapeHtml(guideName)}</h2><button class="modal-close" id="ogClose">&times;</button></div>
-    <div class="modal-body"><div class="help" style="line-height:1.6;">This guide is built for ${escapeHtml(builtFor)}, so it is left blank for this course (${escapeHtml(courseKindLabel(courseKindOf(courseId)))}). Templates for this course build from its own lectures: open the <b>Essay Writing Formula</b> or the <b>Exam Playbook</b> and choose &ldquo;Build from my lectures &amp; documents.&rdquo;</div>
+    <div class="modal-body"><div class="help" style="line-height:1.6;">This guide is built for ${escapeHtml(builtFor)}, so it is left blank for this course (${escapeHtml(courseKindLabel(courseKindOf(courseId)))}). Templates for this course build from its own lectures: open <b>Essay Templates</b> or the <b>Exam Playbook</b> and choose &ldquo;Build from my lectures &amp; documents.&rdquo;</div>
     <div style="margin-top:12px;font-size:13px;color:var(--ink-soft);">Wrong type? You can switch this course&rsquo;s template set at the top of the <b>Templates</b> tab.</div></div>
     <div class="modal-foot"><button class="btn ghost" id="ogAnyway">Show it anyway</button><button class="btn" id="ogClose2">Close</button></div></div>`;
   document.body.appendChild(overlay);
@@ -4722,9 +4929,9 @@ function buildTemplateLibrary(courseId){
       items: ['duty', 'breach', 'cause', 'damages'].map(k => { const segs = flowElementTemplate(path.id, k); return { label: k[0].toUpperCase() + k.slice(1), html: renderTaggedTemplate(segs), plain: playbookItemTemplatePlain(segs) }; }) }));
   }
   // Essay
-  lib.push({ cat: 'Essay', title: 'Full essay', from: 'Essay Writing Formula', items: essayFullItems(courseId), whole: true });
-  if(kind === 'torts') lib.push({ cat: 'Essay', title: 'Complete negligence essay (all five elements, with per se and res ipsa)', from: 'Essay Writing Formula', items: negligenceEssayParts().map(p => ({ label: (p.optional ? 'Optional: ' : '') + p.part, html: renderTaggedTemplate(p.template), plain: p.template.map(x => x.text).join('') })), whole: true });
-  essayGuideFor(courseId).forEach(p => lib.push({ cat: 'Essay', title: p.part, from: 'Essay Writing Formula', items: [{ label: '', html: renderTaggedTemplate(p.template), plain: p.template.map(x => x.text).join('') }], whole: false }));
+  lib.push({ cat: 'Essay', title: 'Full essay', from: 'Essay Templates', items: essayFullItems(courseId), whole: true });
+  if(kind === 'torts') lib.push({ cat: 'Essay', title: 'Complete negligence essay (all five elements, with per se and res ipsa)', from: 'Essay Templates', items: negligenceEssayParts().map(p => ({ label: (p.optional ? 'Optional: ' : '') + p.part, html: renderTaggedTemplate(p.template), plain: p.template.map(x => x.text).join('') })), whole: true });
+  essayGuideFor(courseId).forEach(p => lib.push({ cat: 'Essay', title: p.part, from: 'Essay Templates', items: [{ label: '', html: renderTaggedTemplate(p.template), plain: p.template.map(x => x.text).join('') }], whole: false }));
   // Built from this course's own lectures and documents
   const cpk = cpResolvePack(getCoursePack(courseId), courseId);
   const cpI = (it, pre) => ({ label: pre + (it.label || 'Part'), html: renderTaggedTemplate(it.template), plain: playbookItemTemplatePlain(it.template) });
@@ -4977,9 +5184,8 @@ function renderBriefMemoGuideModal(initialTab){
         </div>`;
       wireFullTemplateCopy('bmCopyBrief', fihrrFullItems());
       document.getElementById('bmSetTemplate').onclick = () => {
-        state.settings.briefTemplateFields = ['Facts', 'Issue', 'Holding', 'Rule', 'Reasoning'];
-        saveState(['settings']);
-        document.getElementById('bmSetNote').innerHTML = `<b>Done.</b> New case brief templates will use Facts, Issue, Holding, Rule, Reasoning. You can change this any time in Settings.`;
+        savePlaybookField(ui.activeCourse, 'profWay', { ...profWay(ui.activeCourse), brief: ['Facts', 'Issue', 'Holding', 'Rule', 'Reasoning'] });
+        document.getElementById('bmSetNote').innerHTML = `<b>Done.</b> New briefs in this class will use Facts, Issue, Holding, Rule, Reasoning. Change it any time under How this professor wants it.`;
       };
     } else {
       panel.innerHTML = `
@@ -5044,32 +5250,36 @@ function renderFiracGuideModal(){
   overlay.addEventListener('click', (e)=>{ if(e.target===overlay) close(); });
 }
 
+function essayWayHtml(cid){
+  const w = profWay(cid), kind = courseKindOf(cid), own = w.essay && w.essay.length;
+  const guide = `${essayGuideFor(cid).map(p => `<details class="es-part"><summary>${escapeHtml(p.part)}</summary><div class="es-in">
+      <div class="mono" style="font-size:13px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;margin-bottom:10px;">${renderTaggedTemplate(p.template)}</div>
+      <div class="summary-body" style="font-size:14px;margin-bottom:10px;">${p.explanation}</div>
+      ${p.example ? `<div style="font-size:14.5px;line-height:1.7;padding:10px 12px;background:var(--paper);border-left:2px solid var(--brass);white-space:pre-line;"><b>Example.</b> ${highlightFiracTags(p.example)}</div>` : ''}</div></details>`).join('')}
+    ${kind === 'torts' ? negligenceEssayHtml().replace('<details open', '<details') : ''}
+    ${fullTemplateHtml('efCopy', 'Full template: essay, formulas only', FULL_TEMPLATE_INTRO, essayFullItems())}`;
+  if(own) return `<ol class="es-own">${w.essay.map(x => `<li><b>${escapeHtml(x.name)}</b>${x.what ? '<br>' + escapeHtml(x.what) : ''}</li>`).join('')}</ol><button class="btn ghost" id="efEdit">Change this</button>
+    <details class="more-tools"><summary>${kind === 'torts' ? 'The Torts paragraph formula' : 'A general paragraph formula'}</summary>${guide}</details>`;
+  if(kind === 'torts') return guide;
+  return `<div class="help" style="font-size:14px;margin-top:0;">No essay structure is saved for this class yet, so the app does not know what this professor expects.</div><button class="btn" id="efEdit" style="margin:10px 0;">Set it up</button>
+    <details class="more-tools"><summary>Use a general formula until then</summary>${guide}</details>`;
+}
 function renderEssayFormulaModal(){
+  const cid = ui.activeCourse, has = getCoursePack(cid).entries.length > 0;
   const overlay = document.createElement('div');
   overlay.className = 'overlay';
   overlay.innerHTML = `
     <div class="modal wide">
       <div class="modal-head">
-        <h2>Essay Writing Formula</h2>
+        <h2>Essay Templates</h2>
         <button class="modal-close" id="closeEF">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="help" style="margin-bottom:18px;">Once you have a properly formed issue statement (see the FIRAC Method guide), this is the formula for writing the essay body itself, paragraph by paragraph — continuing the exact same Cindy-and-Martha fact pattern all the way through.</div>
-        ${essayGuideFor(ui.activeCourse).map(p => `
-          <div style="margin-bottom:28px;border-bottom:1px solid var(--rule);padding-bottom:20px;">
-            <div style="font-family:'Libre Caslon Display',serif;font-size:20px;color:var(--oxblood);border-bottom:2px solid var(--oxblood);padding-bottom:4px;margin-bottom:10px;display:inline-block;">${escapeHtml(p.part)}</div>
-            <div class="mono" style="font-size:13px;color:var(--ink-soft);background:var(--paper);padding:10px 12px;margin-bottom:12px;">${renderTaggedTemplate(p.template)}</div>
-            <div class="summary-body" style="font-size:14px;margin-bottom:14px;">${p.explanation}</div>
-            ${p.example ? `<div class="mono" style="font-size:10px;color:var(--brass);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Worked example</div>
-            <div style="font-size:14.5px;line-height:1.7;padding:12px 14px;background:var(--paper);border-left:2px solid var(--brass);white-space:pre-line;">${highlightFiracTags(p.example)}</div>` : ''}
-          </div>
-        `).join('')}
-        ${courseKindOf(ui.activeCourse) === 'torts' ? negligenceEssayHtml() : ''}
-        ${coursePackBlockHtml(ui.activeCourse)}
-        ${fullTemplateHtml('efCopy', 'Full template: essay, formulas only', FULL_TEMPLATE_INTRO, essayFullItems())}
+        <details class="es-box" ${has && !(ui.essayWayOpen) ? '' : 'open'}><summary>1. The structure${profWay(cid).essay && profWay(cid).essay.length ? ' this professor wants' : ''}</summary>${essayWayHtml(cid)}</details>
+        <div class="es-h">2. Pick the issue</div>
+        ${coursePackBlockHtml(cid)}
       </div>
       <div class="modal-foot">
-        <button class="btn ghost" id="backToFirac">Back to FIRAC Method</button>
         <button class="btn" id="closeEF2">Close</button>
       </div>
     </div>
@@ -5080,7 +5290,8 @@ function renderEssayFormulaModal(){
   wireCoursePackBlocks(overlay, () => { close(); renderEssayFormulaModal(); });
   document.getElementById('closeEF').onclick = close;
   document.getElementById('closeEF2').onclick = close;
-  document.getElementById('backToFirac').onclick = () => { close(); renderFiracGuideModal(); };
+  const ed = document.getElementById('efEdit'); if(ed) ed.onclick = () => { close(); renderProfWayModal(); };
+  const box = overlay.querySelector('.es-box'); box.ontoggle = () => { ui.essayWayOpen = box.open; };
   overlay.addEventListener('click', (e)=>{ if(e.target===overlay) close(); });
 }
 
@@ -5141,6 +5352,44 @@ function renderOutlineFlashcardsModal(sourceFilter){
   });
 }
 
+// Terms that are the same thing under two names ("Consumer Expectation Test" / "Consumer Expectations Test"). The student decides; nothing is removed unasked.
+function duplicateTermGroups(courseId){
+  const norm = t => t.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(?:the|a|an|of|to|doctrine|rule|theory|test|standard|principle)\b/g, ' ').split(/\s+/).filter(Boolean).map(w => w.replace(/ies$/, 'y').replace(/s$/, '')).sort().join(' ');
+  const g = {};
+  buildDictionary(courseId).forEach(d => { const k = norm(d.term); if(k) (g[k] = g[k] || []).push(d); });
+  const rank = d => ({ corrected: 4, mine: 3, exact: 2, ai: 0 }[termKindOf(d)] || 0) * 1000 - (/\(/.test(d.term) ? 500 : 0) + Math.min(400, String(d.definition || '').length);
+  const words = d => new Set(normalizeForQuote(d.definition).split(' ').filter(w => w.length > 3));
+  return Object.values(g).filter(x => x.length > 1).map(x => {
+    x.sort((a, b) => rank(b) - rank(a));
+    const top = words(x[0]);
+    return x.map((d, i) => { const w = words(d), both = [...w].filter(y => top.has(y)).length; return { d, keep: i === 0, same: i > 0 && !['mine', 'corrected'].includes(termKindOf(d)) && both / Math.max(1, Math.min(w.size, top.size)) >= 0.6 }; });
+  });
+}
+function renderDuplicatesModal(onDone){
+  const cid = ui.activeCourse, groups = duplicateTermGroups(cid);
+  const overlay = document.createElement('div'); overlay.className = 'overlay'; overlay.dataset.keep = '1';
+  const tag = { exact: 'Professor\u2019s words', corrected: 'Professor\u2019s, corrected by you', ai: 'AI paraphrase', mine: 'Your wording' };
+  overlay.innerHTML = `<div class="modal wide"><div class="modal-head"><h2>Terms that repeat</h2><button class="modal-close" id="dupClose">&times;</button></div><div class="modal-body">
+    <div class="help" style="font-size:14px;margin-top:0;">${groups.length ? `${groups.length} groups share a name. Tick the ones to remove. Those already ticked say nearly the same thing as the one above them. Leave both when they mean different things, such as intent for battery and intent for trespass.` : 'No repeats found.'}</div>
+    ${groups.map((g, i) => `<div style="border:1px solid var(--rule);margin-top:12px;">${g.map(x => `<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--rule);margin:0;text-transform:none;letter-spacing:0;font-family:inherit;"><input type="checkbox" class="dup-cb" data-t="${escapeAttr(x.d.term)}" data-g="${i}" ${x.same ? 'checked' : ''} style="margin-top:4px;"><span style="font-size:14px;line-height:1.45;color:var(--ink);"><b>${escapeHtml(x.d.term)}</b> <small style="color:var(--ink-soft);">${tag[termKindOf(x.d)] || ''}</small><br>${escapeHtml(String(x.d.definition || '').slice(0, 220))}${String(x.d.definition || '').length > 220 ? '...' : ''}</span></label>`).join('')}</div>`).join('')}
+  </div><div class="modal-foot"><button class="btn ghost" id="dupCancel">Cancel</button><button class="btn" id="dupGo" ${groups.length ? '' : 'disabled'}></button></div></div>`;
+  document.body.appendChild(overlay);
+  const cbs = [...overlay.querySelectorAll('.dup-cb')], go = overlay.querySelector('#dupGo'), n = () => cbs.filter(c => c.checked).length;
+  const label = () => { go.textContent = 'Remove ' + n() + ' term' + (n() === 1 ? '' : 's'); go.disabled = !n(); }; label();
+  cbs.forEach(c => { c.onchange = () => { if(c.checked && cbs.filter(x => x.dataset.g === c.dataset.g).every(x => x.checked)){ c.checked = false; alert('Keep at least one in each group.'); } label(); }; });
+  overlay.querySelector('#dupClose').onclick = overlay.querySelector('#dupCancel').onclick = () => overlay.remove();
+  go.onclick = () => {
+    const swap = {};
+    cbs.filter(c => c.checked).forEach(c => { swap[c.dataset.t.toLowerCase()] = cbs.find(x => x.dataset.g === c.dataset.g && !x.checked).dataset.t; });
+    // Templates that pulled their wording from a removed name now pull it from the one that stays; study progress moves over too.
+    const pack = JSON.parse(JSON.stringify(getCoursePack(cid)));
+    const walk = (o) => { if(Array.isArray(o)) o.forEach(walk); else if(o && typeof o === 'object'){ if(typeof o.term === 'string' && swap[o.term.toLowerCase()]) o.term = swap[o.term.toLowerCase()]; Object.values(o).forEach(walk); } };
+    walk(pack);
+    if(pack.entries.length || pack.basic) saveCoursePack(cid, pack);
+    Object.entries(swap).forEach(([from, to]) => { const a = state.termProgress[customTermKey(cid, from)], k = customTermKey(cid, to); if(a && !state.termProgress[k]) state.termProgress[k] = { ...a, term: to }; });
+    cbs.filter(c => c.checked).forEach(c => deleteTermEverywhere(cid, c.dataset.t));
+    trySync(); overlay.remove(); onDone && onDone(); };
+}
 function renderDictionaryModal(){
   const course = state.courses.find(c=>c.id===ui.activeCourse);
   let dict = buildDictionary(ui.activeCourse);
@@ -5194,7 +5443,8 @@ function renderDictionaryModal(){
         </div>
         <details class="dict-tools" id="dictTools" ${ui.dictToolsOpen ? 'open' : ''}><summary>Tools: find, fix, build, remove</summary>
           <div class="dt-label">Find and fix</div><div class="dt-row">
-            <button class="btn ghost" id="dictComb" title="Reads every lecture and document in full and adds each term the professor defined in her own words, using the most recent definition" style="font-size:12px;padding:6px 12px;">Comb all lectures for professor's words</button>
+            <button class="btn ghost" id="dictDups" style="font-size:12px;padding:6px 12px;">Clean up repeats</button>
+            <button class="btn ghost" id="dictComb" title="Reads every lecture and document in full and adds each term the professor defined in their own words, using the most recent definition" style="font-size:12px;padding:6px 12px;">Comb all lectures for professor's words</button>
             <button class="btn ghost" id="pullProfWording" title="Looks through your saved transcripts for the professor's exact definition of each term already listed" style="font-size:12px;padding:6px 12px;">Use professor's exact wording</button>
             <button class="btn ghost" id="dictDeleted" title="Look through terms you deleted and bring back any you want" style="font-size:12px;padding:6px 12px;">Review deleted terms (${deletedTermCandidates(ui.activeCourse).length})</button>
           </div><div class="dt-label">Use</div><div class="dt-row">
@@ -5249,6 +5499,7 @@ function renderDictionaryModal(){
   document.body.appendChild(overlay);
   const dt = document.getElementById('dictTools');
   if(dt) dt.ontoggle = () => { ui.dictToolsOpen = dt.open; };
+  const dups = document.getElementById('dictDups'); if(dups) dups.onclick = () => renderDuplicatesModal(() => { overlay.remove(); renderDictionaryModal(); });
   const close = () => overlay.remove();
   document.getElementById('closeDict').onclick = close;
   document.getElementById('closeDict2').onclick = close;
@@ -5348,7 +5599,7 @@ function renderDictionaryModal(){
       const lecs = state.lectures.filter(l => l.courseId === courseId && String(l.transcript || '').trim().length >= 200);
       if(!lecs.length){ alert('No lectures or documents with text in this course yet.'); return; }
       const chars = lecs.reduce((n, l) => n + l.transcript.length, 0);
-      if(!confirm('Read all ' + lecs.length + ' lecture' + (lecs.length === 1 ? '' : 's') + '/documents in full (about ' + Math.round(chars / 1000) + 'k characters, about ' + Math.ceil(chars / 60000) + '+ AI calls) and add every term the professor defined in her own words?\n\nThere is no limit on how many terms it finds. Only wording found word for word in the transcript is kept. If a word is defined in more than one lecture, the most recent definition is used. Terms you edited yourself are not changed, and terms you deleted stay deleted. It can take several minutes.')) return;
+      if(!confirm('Read all ' + lecs.length + ' lecture' + (lecs.length === 1 ? '' : 's') + '/documents in full (about ' + Math.round(chars / 1000) + 'k characters, about ' + Math.ceil(chars / 60000) + '+ AI calls) and add every term the professor defined in their own words?\n\nThere is no limit on how many terms it finds. Only wording found word for word in the transcript is kept. If a word is defined in more than one lecture, the most recent definition is used. Terms you edited yourself are not changed, and terms you deleted stay deleted. It can take several minutes.')) return;
       const label = dictComb.textContent;
       dictComb.disabled = true; dictComb.textContent = 'Combing lectures...';
       const { update, cleanup } = showDeterminateBar(dictComb);
@@ -5413,7 +5664,7 @@ function renderDictionaryModal(){
       await cpRunBuild(courseId, dictBuildTpl, picked, {
         error: (m) => { alert(m); dictBuildTpl.disabled = false; },
         info: (m) => { alert(m); },
-        done: (n, note) => { alert('Built ' + n + ' template' + (n === 1 ? '' : 's') + ' from your Dictionary. Find them in Essay Writing Formula and the Exam Playbook, under "This course".' + (note ? '\n\n' + note : '')); render(); },
+        done: (n, note) => { alert('Built ' + n + ' template' + (n === 1 ? '' : 's') + ' from your Dictionary. Find them in Essay Templates and the Exam Playbook, under "This course".' + (note ? '\n\n' + note : '')); render(); },
       });
       dictBuildTpl.disabled = false; dictBuildTpl.textContent = 'Build templates from shown terms';
     };
@@ -5589,14 +5840,16 @@ function buildCaseLawIndex(courseId){
   lectures.forEach(l => {
     (l.caseLaw||[]).forEach(c => {
       if(!c.name || !c.name.trim()) return;
-      const key = c.name.trim().toLowerCase();
+      // "Green Tree" and "GreenTree", or a railway spelled out and abbreviated, are one case: match on both sides' first words.
+      const vs = c.name.replace(/\([^)]*\)/g, ' ').split(/\s+vs?\.?\s+/i), sq = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const key = vs.length > 1 && !/united states/i.test(vs[0]) ? sq(vs[0]).slice(0, 9) + ' v ' + sq((vs[1].match(/[A-Za-z0-9'.&-]+/) || [''])[0]) : c.name.trim().toLowerCase();
       const existing = map[key];
       const sources = existing ? existing.sources : [];
       // Same principle as the Dictionary: a case revisited in a later lecture often gets
       // fuller treatment, so the newer description/quote wins, falling back to what's
       // already there if the newer mention is thinner.
       map[key] = {
-        name: c.name.trim(),
+        name: existing && existing.name.length >= c.name.trim().length ? existing.name : c.name.trim(),
         description: c.description || existing?.description || '',
         citation: c.citation || existing?.citation || null,
         quote: c.quote || existing?.quote || '',
@@ -6923,7 +7176,7 @@ async function gradePracticeAnswer(hypothetical, targetRule, studentAnswer, apiK
 HYPOTHETICAL:
 ${hypothetical}
 
-WHAT IT WAS ACTUALLY TESTING (for your reference only): ${targetRule}${classRulesFor(hypothetical, targetRule, studentAnswer)}
+WHAT IT WAS ACTUALLY TESTING (for your reference only): ${targetRule}${classRulesFor(hypothetical, targetRule, studentAnswer)}${profWayPrompt()}
 
 STUDENT'S ANSWER:
 ${studentAnswer}
@@ -7773,7 +8026,7 @@ QUESTION / FACT PATTERN THEY WERE ANSWERING:
 ${question}
 
 THEIR ANSWER:
-${draft}
+${draft}${classRulesFor(question, draft)}${profWayPrompt()}
 
 Return ONLY a JSON object, no markdown fences, no commentary:
 {
@@ -7787,7 +8040,7 @@ Return ONLY a JSON object, no markdown fences, no commentary:
 Be honest and direct — the goal is to show them exactly what a full-credit answer would have included, the way a professor's rubric would.` : `A first-year law student wants feedback on a piece of legal writing (a memo, brief, or analysis draft) before turning it in. Focus entirely on structure and precision — the things that make writing read as competent legal analysis rather than a first-year draft. Do not comment on tone, vocabulary, or "sounding smart" — those aren't what's being evaluated.
 
 DRAFT:
-${draft}
+${draft}${profWayPrompt()}
 
 Return ONLY a JSON object, no markdown fences, no commentary:
 {
@@ -7971,7 +8224,7 @@ function buildCourseSynthesisContext(courseId){
 async function generateCourseOutline(courseName, context, apiKey, onProgress){
   const prompt = `You are helping a law student build a comprehensive course outline for "${courseName}" — the primary study document they'll use going into finals. Using the class notes and case law below (given by lecture date), synthesize ONE outline organized BY LEGAL TOPIC OR DOCTRINE, not by date. Merge overlapping or repeated points across lectures into one clear statement of the rule, note where a rule was refined or added to in a later class, and place the relevant case law directly under the topic it supports rather than in a separate list.
 
-THE PROFESSOR'S WORDING COMES FIRST: the notes contain the professor's exact words in double quotation marks and in the "Professor's exact definitions" lists. Wherever a definition, rule statement, test, or element list exists in her words, use her words verbatim, without paraphrasing, shortening, or "cleaning up" the language, and split them into numbered elements only at the points where her sentence naturally divides. Write your own wording only for rules she never stated in words you were given, and never replace her wording with a standard textbook definition.
+THE PROFESSOR'S WORDING COMES FIRST: the notes contain the professor's exact words in double quotation marks and in the "Professor's exact definitions" lists. Wherever a definition, rule statement, test, or element list exists in the professor's words, use those words verbatim, without paraphrasing, shortening, or "cleaning up" the language, and split them into numbered elements only at the points where the sentence naturally divides. Write your own wording only for rules the professor never stated in words you were given, and never replace the professor's wording with a standard textbook definition.
 
 CRITICAL FORMATTING RULE: whenever a rule, claim, or doctrine breaks down into multiple elements — the way a professor splits a definition into its component parts when teaching it — list those elements as a numbered list (1. 2. 3.), never as dashes or a run-on sentence. Dash bullets are for supporting notes, sub-points, or case facts; numbered lists are reserved specifically for elements of a rule. For rules that have a genuine policy rationale (not pure procedural or definitional content), add exactly one short, direct sentence right after the elements, starting with "*Why:*" — plain and to the point, not elaborated prose. Skip it entirely for rules that don't really have a "why." For example:
 
@@ -8052,7 +8305,7 @@ For each rule, give the rule name as a header, then four clearly labeled parts, 
 
 Group related rules under a shared topic header where it makes sense, but keep each rule's four-part breakdown intact rather than merging them together.
 
-THE PROFESSOR'S WORDING COMES FIRST: the notes contain the professor's exact words in double quotation marks and in the "Professor's exact definitions" lists. Wherever a definition, rule statement, test, or element list exists in her words, use her words verbatim, without paraphrasing, shortening, or "cleaning up" the language, and split them into numbered elements only at the points where her sentence naturally divides. Write your own wording only for rules she never stated in words you were given, and never replace her wording with a standard textbook definition.
+THE PROFESSOR'S WORDING COMES FIRST: the notes contain the professor's exact words in double quotation marks and in the "Professor's exact definitions" lists. Wherever a definition, rule statement, test, or element list exists in the professor's words, use those words verbatim, without paraphrasing, shortening, or "cleaning up" the language, and split them into numbered elements only at the points where the sentence naturally divides. Write your own wording only for rules the professor never stated in words you were given, and never replace the professor's wording with a standard textbook definition.
 
 
 Example of the expected format:
@@ -8355,7 +8608,7 @@ function keyPointDefinitions(lecture){
   });
   return out;
 }
-// Combs EVERY lecture and document in a course for terms the professor defined in her own words. Reads each transcript in pieces (no length
+// Combs EVERY lecture and document in a course for terms the professor defined in their own words. Reads each transcript in pieces (no length
 // or term-count limit), keeps only wording that is found word for word in the transcript, and files it under the lecture it came from. The
 // Dictionary already prefers the most recent professor wording, so a later definition of the same word wins over an earlier one.
 async function combProfessorWords(courseId, apiKey, onProgress){
@@ -9806,14 +10059,16 @@ function normalizePlaybookGrade(p){
   if(!issues.length && !structure.length) throw new Error('Could not read the grading response. Try again.');
   return { issues, structure, analysis: String((p && p.analysis) || ''), fixes };
 }
+function playbookForGrading(){
+  const w = profWay(ui.activeCourse), own = w.essay && w.essay.length ? 'The professor\'s structure for this class (this controls):\n' + essayWayText(w) + '\n\n' : '';
+  if(courseKindOf(ui.activeCourse) !== 'torts') return own || 'No structure saved for this class. Use a general one: name the issue, state the rule, apply it to the facts one element at a time, conclude.';
+  return own + examPlaybookPlain(EXAM_PLAYBOOK) + '\n\nQUICK REFERENCE (which structure goes with which claim):\n' + EXAM_PLAYBOOK_QUICKREF.map(r => r[0] + ' \u2192 ' + r[1]).join('\n');
+}
 async function gradePlaybookEssay(drill, essay, apiKey, onProgress){
   const prompt = `You are grading a law student's practice exam essay. The student writes with their OWN fixed essay structures, listed below, and the point of this exercise is to check both that they spotted the right issues and that they actually used their structures under exam conditions. Grade structure against THEIR sheet, not a generic rubric.
 
 THE STUDENT'S STRUCTURES:
-${examPlaybookPlain(EXAM_PLAYBOOK)}
-
-QUICK REFERENCE (which structure goes with which claim):
-${EXAM_PLAYBOOK_QUICKREF.map(r => r[0] + ' → ' + r[1]).join('\n')}
+${playbookForGrading()}${classRulesFor(drill.factPattern, essay)}
 
 THE FACT PATTERN:
 ${drill.factPattern}
@@ -9830,7 +10085,7 @@ ${essay}
 
 Grade like this:
 1. "issues": include EVERY issue from the answer key, in the key's order. verdict is "hit" (spotted and analyzed correctly), "partial" (spotted but analysis wrong or thin, or conclusion wrong), or "missed". The note is one or two specific sentences — quote a short phrase from the essay where useful. Also add an entry with verdict "partial" and the note starting "Extra:" for any claim the student analyzed that is not in the key only if it was clearly wrong or irrelevant.
-2. "structure": 4 to 10 checks, only those that apply to this essay, each judged against the student's structures. Consider: opening paragraph has all three sentences (name the claim and parties, define the claim, predict the outcome); each element paragraph runs the five moves in order (name, define, fact, explicit connection of fact to definition, conclusion of that element); a closing sentence per claim; a nested sub-test (negligence per se, res ipsa loquitur) placed inside the right element and walked as its own numbered sub-test; the proximate cause fork flagged when a secondary unusual harm appears; FTCA walks each deadline separately with explicit dates and a met/not-met for each; private nuisance uses classification then balancing and does NOT force numbered elements; medical malpractice uses the professional standard, not reasonable person. Each check has "check" (what was checked), "pass" (true or false), and "note" (one short sentence, specific).
+2. "structure": 4 to 10 checks, only those that apply to this essay, each judged against the student's structures. ${courseKindOf(ui.activeCourse) === 'torts' ? '' : 'This class is not Torts, so use only the points that fit the structure above. '}Consider: opening paragraph has all three sentences (name the claim and parties, define the claim, predict the outcome); each element paragraph runs the five moves in order (name, define, fact, explicit connection of fact to definition, conclusion of that element); a closing sentence per claim; a nested sub-test (negligence per se, res ipsa loquitur) placed inside the right element and walked as its own numbered sub-test; the proximate cause fork flagged when a secondary unusual harm appears; FTCA walks each deadline separately with explicit dates and a met/not-met for each; private nuisance uses classification then balancing and does NOT force numbered elements; medical malpractice uses the professional standard, not reasonable person. Each check has "check" (what was checked), "pass" (true or false), and "note" (one short sentence, specific).
 3. "analysis": 2 to 4 sentences on the quality of the legal analysis itself — is each fact explicitly connected to the definition with "because", are conclusions justified, were close calls acknowledged. Be honest and specific.
 4. "fixes": the 2 or 3 most valuable things to fix, most points-costly first, each one concrete and actionable.
 
@@ -11772,7 +12027,7 @@ async function gradeIntegratedQuestionSet(scenario, questions, modelAnswers, stu
 
 SCENARIO: ${scenario}
 
-${qaText}${classRulesFor(scenario, qaText)}
+${qaText}${classRulesFor(scenario, qaText)}${profWayPrompt()}
 
 Return ONLY a JSON object, no markdown fences, no commentary:
 {
@@ -12293,6 +12548,7 @@ function wireDocumentSearch(opts){
     const el = container.querySelector(`mark.search-hit[data-hit-index="${idx}"]`);
     if(el){
       el.style.background = 'rgba(178,45,45,0.55)';
+      openFoldsAround(el);
       el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
     countEl.textContent = `${idx+1} of ${matches.length}`;
@@ -12343,6 +12599,7 @@ const DOC_CSS = `
 .doc .d-note b{font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:0.6px;margin-right:6px;color:#3E5C3E;}
 .doc .d-note.warn{border-color:#7C2D2D;background:rgba(124,45,45,0.07);} .doc .d-note.warn b{color:#7C2D2D;}
 .doc .d-note.tip{border-color:#2F5277;background:rgba(47,82,119,0.08);} .doc .d-note.tip b{color:#2F5277;}
+.doc .d-fold{margin:0 0 8px;} .doc .d-fold>summary{cursor:pointer;list-style-position:outside;} .doc .d-fold>summary .d-unit,.doc .d-fold>summary .d-topic{margin:0;} .doc .d-fold>summary{list-style:none;} .doc .d-fold>summary::-webkit-details-marker{display:none;} .doc .d-fold>summary>*::after{content:'+';float:right;} .doc .d-fold[open]>summary>*::after{content:'\\2212';} .doc .d-fold[open]>summary{margin-bottom:14px;}
 .doc hr{border:0;border-top:1px solid #CBBFA6;margin:20px 0;}
 .doc .doc-table-wrap{margin:14px 0;overflow-x:auto;break-inside:avoid;}
 .doc .doc-table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;}
@@ -12530,8 +12787,37 @@ function docMapHtml(md){
 }
 function wireDocMap(container){
   if(!container) return;
-  container.querySelectorAll('[data-go]').forEach(a => { a.onclick = (e) => { e.preventDefault(); const h = container.querySelector(`[data-h="${a.dataset.go}"]`); if(h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }; });
+  container.querySelectorAll('[data-go]').forEach(a => { a.onclick = (e) => { e.preventDefault(); const h = container.querySelector(`[data-h="${a.dataset.go}"]`); if(h){ openFoldsAround(h); h.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }; });
 }
+// Long documents open as a list of units; tap one to read it. Searching or jumping opens what it needs.
+function foldDoc(container){
+  const doc = container && container.querySelector('.doc');
+  if(!doc) return;
+  const first = doc.firstElementChild, second = first && first.nextElementSibling;
+  if(first && first.classList.contains('d-unit') && second && (second.tagName === 'HR' || second.classList.contains('d-unit'))) first.remove();
+  while(doc.firstElementChild && doc.firstElementChild.tagName === 'HR') doc.firstElementChild.remove();
+  const units = doc.querySelectorAll(':scope > .d-unit').length, cls = units > 2 ? 'd-unit' : 'd-topic';
+  if(doc.querySelectorAll(':scope > .' + cls).length < 4) return;
+  let cur = null;
+  [...doc.childNodes].forEach(n => {
+    if(n.nodeType === 1 && n.classList.contains(cls)){
+      const next = n.nextElementSibling;
+      if(!next || next.classList.contains('d-unit') || (cls === 'd-topic' && next.classList.contains('d-topic'))){ if(!next || next.classList.contains(cls)) n.remove(); cur = null; return; }
+      cur = document.createElement('details'); cur.className = 'd-fold';
+      const sum = document.createElement('summary'); n.replaceWith(cur); sum.appendChild(n); cur.appendChild(sum);
+    } else if(n.nodeType === 1 && n.classList.contains('d-unit')) cur = null;
+    else if(cur) cur.appendChild(n);
+  });
+  const all = document.createElement('button'); all.className = 'btn ghost'; all.textContent = 'Open everything'; all.style.marginBottom = '14px';
+  all.onclick = () => { const open = all.textContent === 'Open everything'; doc.querySelectorAll('.d-fold').forEach(d => { d.open = open; }); all.textContent = open ? 'Close everything' : 'Open everything'; };
+  doc.before(all);
+}
+function docNews(courseId, madeAt){
+  if(!madeAt) return '';
+  const n = state.lectures.filter(l => l.courseId === courseId && l.status === 'ready' && (l.createdAt || 0) > madeAt).length;
+  return n ? `<div style="font-size:14px;color:var(--oxblood);padding:4px 0;">${n} class${n === 1 ? ' or document' : 'es or documents'} added since this was made. Remake it under Tools to include ${n === 1 ? 'it' : 'them'}.</div>` : '';
+}
+function openFoldsAround(el){ for(let d = el && el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true; }
 // The same page, colors and diagrams included, as one file that opens in any browser and prints or saves to PDF.
 function downloadDocPage(title, md){
   const body = (docMapHtml(md) + renderMarkdown(md)).replace(/data-h="(\d+)"/g, 'id="h$1"');
@@ -12551,16 +12837,16 @@ function renderOutlineModal(){
         <h2>${escapeHtml(course?course.name:'')} Outline</h2>
         <button class="modal-close" id="closeOL">&times;</button>
       </div>
-      <div style="padding:14px 24px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <div style="padding:8px 16px;border-bottom:1px solid var(--rule);">${docNews(ui.activeCourse, doc.outlineGeneratedAt)}<details ${doc.outline && !ui.docTools ? '' : 'open'} class="doc-tools"><summary style="cursor:pointer;font-size:14px;padding:6px 0;">Tools: remake, download, flashcards</summary><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;">
         <button class="btn" id="genOutlineBtn" ${hasContent ? '' : 'disabled'}>${doc.outline ? 'Regenerate' : 'Generate'} outline</button>
         ${doc.outline ? `<button class="btn ghost" id="pageOutlineBtn">Download to print or save as PDF</button><button class="btn ghost" id="exportOutlineBtn">Export .txt</button>` : ''}
         ${doc.outline ? `<button class="btn ghost" id="flashcardOutlineBtn">Turn into flashcards</button>` : ''}
         ${doc.outlineGeneratedAt ? `<span class="mono" style="font-size:10.5px;color:var(--ink-soft);">Generated ${new Date(doc.outlineGeneratedAt).toLocaleString()} from ${doc.outlineLectureCount||0} lecture(s)</span>` : ''}
-      </div>
+      </div></details></div>
       <div class="modal-body">
         ${!hasContent ? `<div class="help">No key points recorded yet for this course. Transcribe and generate documents for at least one lecture first.</div>` : ''}
         ${doc.outlineTruncated ? `<div class="err-box" style="margin-bottom:14px;">This outline hit the maximum length and was cut off before the end. Later topics may be missing. Regenerate it to try again.</div>` : ''}
-        ${doc.outline && !/```\s*(?:flow|map|scale)/.test(doc.outline) ? `<div class="help" style="margin-bottom:14px;">This outline was made before diagrams were added. Regenerate it to get decision charts and concept maps.</div>` : ''}
+        ${doc.outline && !/```\s*(?:flow|map|scale)/.test(doc.outline) ? `<div class="help" style="margin-bottom:14px;">This outline was made before diagrams were added. Remake it under Tools to get decision charts and concept maps.</div>` : ''}
         ${doc.outlineExcludedLectures && doc.outlineExcludedLectures.length ? `<div class="err-box" style="margin-bottom:14px;">This outline had to leave out ${doc.outlineExcludedLectures.length} older lecture(s) to fit in one generation: ${doc.outlineExcludedLectures.map(l=>escapeHtml(l.title||'Untitled')).join(', ')}. Everything else is included.</div>` : ''}
         ${doc.outline ? `
         <div class="doc-search-bar" style="display:flex;gap:8px;align-items:center;position:sticky;top:calc(var(--mh, 0px) - 1px);z-index:4;background:var(--paper-raised);padding:8px 0 10px;margin-bottom:10px;border-bottom:1px solid var(--rule);">
@@ -12573,7 +12859,7 @@ function renderOutlineModal(){
           <button class="btn ghost" id="outlineSearchNext" style="padding:6px 12px;font-size:16px;min-width:44px;min-height:40px;" disabled>&#9660;</button>
         </div>
         ` : ''}
-        ${doc.outline ? `<div id="outlineContent">${docMapHtml(doc.outline)}${renderMarkdown(doc.outline)}</div>` : (hasContent ? `<div class="help">No outline generated yet. New lectures added after generating won't be reflected until you regenerate.</div>` : '')}
+        ${doc.outline ? `<div id="outlineContent">${renderMarkdown(verifyNoteQuotes(doc.outline, courseQuoteSource(ui.activeCourse)))}</div>` : (hasContent ? `<div class="help">No outline generated yet. New lectures added after generating won't be reflected until you regenerate.</div>` : '')}
       </div>
       <div class="modal-foot">
         <button class="btn" id="closeOL2">Close</button>
@@ -12588,9 +12874,9 @@ function renderOutlineModal(){
   if(doc.outline){
     wireDocumentSearch({ inputId: 'outlineSearchInput', countId: 'outlineSearchCount', prevId: 'outlineSearchPrev', nextId: 'outlineSearchNext', containerId: 'outlineContent' });
   }
-  wireDocMap(document.getElementById('outlineContent'));
+  foldDoc(document.getElementById('outlineContent')); wireDocMap(document.getElementById('outlineContent'));
   const pageBtn = document.getElementById('pageOutlineBtn');
-  if(pageBtn) pageBtn.onclick = () => downloadDocPage(`${course ? course.name : 'Course'} Outline`, doc.outline);
+  if(pageBtn) pageBtn.onclick = () => downloadDocPage(`${course ? course.name : 'Course'} Outline`, verifyNoteQuotes(doc.outline, courseQuoteSource(ui.activeCourse)));
   const exportBtn = document.getElementById('exportOutlineBtn');
   if(exportBtn){
     exportBtn.onclick = () => {
@@ -12648,12 +12934,12 @@ function renderRuleBankModal(){
         <h2>${escapeHtml(course?course.name:'')} Rule Bank</h2>
         <button class="modal-close" id="closeRB">&times;</button>
       </div>
-      <div style="padding:14px 24px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <div style="padding:8px 16px;border-bottom:1px solid var(--rule);">${docNews(ui.activeCourse, doc.ruleBankGeneratedAt)}<details ${doc.ruleBank && !ui.docTools ? '' : 'open'} class="doc-tools"><summary style="cursor:pointer;font-size:14px;padding:6px 0;">Tools: remake, download, flashcards</summary><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;">
         <button class="btn" id="genRuleBankBtn" ${hasContent ? '' : 'disabled'}>${doc.ruleBank ? 'Regenerate' : 'Generate'} rule bank</button>
         ${doc.ruleBank ? `<button class="btn ghost" id="exportRuleBankBtn">Export .txt</button>` : ''}
         ${doc.ruleBank ? `<button class="btn ghost" id="flashcardRuleBankBtn">Turn into flashcards</button>` : ''}
         ${doc.ruleBankGeneratedAt ? `<span class="mono" style="font-size:10.5px;color:var(--ink-soft);">Generated ${new Date(doc.ruleBankGeneratedAt).toLocaleString()}</span>` : ''}
-      </div>
+      </div></details></div>
       <div class="modal-body">
         <div class="help" style="margin-bottom:14px;">A condensed, elements-only black-letter reference — meant to be short enough to actually use in the final minutes before an exam, not a restatement of your full outline.</div>
         ${!hasContent ? `<div class="help">No key points recorded yet for this course.</div>` : ''}
@@ -12670,7 +12956,7 @@ function renderRuleBankModal(){
           <button class="btn ghost" id="ruleBankSearchNext" style="padding:6px 12px;font-size:16px;min-width:44px;min-height:40px;" disabled>&#9660;</button>
         </div>
         ` : ''}
-        ${doc.ruleBank ? `<div id="ruleBankContent">${renderMarkdown(doc.ruleBank)}</div>` : ''}
+        ${doc.ruleBank ? `<div id="ruleBankContent">${renderMarkdown(verifyNoteQuotes(doc.ruleBank, courseQuoteSource(ui.activeCourse)))}</div>` : ''}
       </div>
       <div class="modal-foot">
         <button class="btn" id="closeRB2">Close</button>
@@ -12682,6 +12968,7 @@ function renderRuleBankModal(){
   document.getElementById('closeRB').onclick = close;
   document.getElementById('closeRB2').onclick = close;
   if(doc.ruleBank){
+    foldDoc(document.getElementById('ruleBankContent'));
     wireDocumentSearch({ inputId: 'ruleBankSearchInput', countId: 'ruleBankSearchCount', prevId: 'ruleBankSearchPrev', nextId: 'ruleBankSearchNext', containerId: 'ruleBankContent' });
   }
   overlay.addEventListener('click', (e)=>{ if(e.target===overlay) close(); });
@@ -12901,7 +13188,7 @@ function addNotebookSection(courseId, title){
 function addNotebookBlock(courseId, sectionId){
   const notebook = getNotebook(courseId);
   const fields = {};
-  (state.settings.briefTemplateFields||[]).forEach(label => { fields[label] = ''; });
+  briefFieldsFor(courseId).forEach(label => { fields[label] = ''; });
   notebook.sections = notebook.sections.map(sec => sec.id === sectionId
     ? { ...sec, blocks: [...sec.blocks, { id: 'blk_'+Date.now(), caseName: '', dates: [todayStr()], discussed: false, fields }] }
     : sec
@@ -12980,7 +13267,7 @@ function buildBlockHtml(sec, block){
         ${!sec.locked ? `<button class="del-block-btn mono" data-section="${sec.id}" data-block="${block.id}" style="font-size:15px;color:#7C2D2D;background:none;border:1px solid rgba(124,45,45,0.3);padding:5px 12px;cursor:pointer;white-space:nowrap;">Remove</button>` : ''}
       </div>
       <div class="legal-pad-block-body" style="${block.collapsed ? 'display:none;' : ''}">
-        ${(state.settings.briefTemplateFields||[]).map((label, idx) => `
+        ${blockFieldLabels(block, ui.activeCourse).map((label, idx) => `
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;height:44px;">
             <div class="legal-pad-field-label" style="margin:0;">${escapeHtml(label)}</div>
             ${idx === 0 ? `
@@ -13125,7 +13412,7 @@ function renderCaseBriefNotebookModal(restoreScrollTop){
           ` : notebook.sections.map(sec => `
             <div class="legal-pad-section" data-section="${sec.id}" data-locked="${sec.locked?'1':'0'}">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <input type="text" class="legal-pad-section-title sec-title-input" data-section="${sec.id}" value="${escapeAttr(sec.title)}" placeholder="Topic name..." style="flex:1;" ${sec.locked?'readonly':''} />
+                <input type="text" class="legal-pad-section-title sec-title-input" data-section="${sec.id}" value="${escapeAttr(sec.title)}" placeholder="Topic name..." style="flex:1 1 230px;min-width:0;" ${sec.locked?'readonly':''} />
                 <button class="toggle-section-collapse-btn mono" data-section="${sec.id}" title="${sec.collapsed ? 'Expand topic' : 'Minimize topic'}" style="font-size:18px;color:#5C4A0E;background:rgba(138,109,30,0.12);border:1px solid rgba(138,109,30,0.35);padding:5px 12px;cursor:pointer;">${sec.collapsed ? '&#9660;' : '&#9650;'}</button>
                 ${sec.locked
                   ? `<button class="edit-section-btn mono" data-section="${sec.id}" style="font-size:16px;color:#5C4A0E;background:rgba(138,109,30,0.12);border:1px solid rgba(138,109,30,0.35);padding:6px 14px;cursor:pointer;">Edit</button>`
@@ -13309,7 +13596,7 @@ function renderCaseLawModal(){
               </div>
               ` : `<div class="mono" style="font-size:11px;color:var(--ink-soft);margin:2px 0 6px;">Citation not found — search manually.</div>`}
               <div class="summary-body" style="font-size:14.5px;margin:4px 0 6px;">${escapeHtml(c.description)}</div>
-              ${c.quote ? `<div class="transcript-body" style="max-height:none;font-style:italic;">&ldquo;${escapeHtml(c.quote)}&rdquo;</div>` : ''}
+              ${c.quote ? caseQuoteHtml(ui.activeCourse, c.quote) : ''}
               <div class="mono" style="font-size:10.5px;color:var(--ink-soft);margin-top:6px;">Discussed in: ${c.sources.map(s=>escapeHtml(s.title||'Untitled')).join(', ')}</div>
               ${brief ? `
                 <div style="margin-top:10px;padding:10px 12px;background:var(--paper);border-left:2px solid var(--brass);font-size:13.5px;">
@@ -13472,6 +13759,19 @@ function wireEvents(){
       render();
     }
   };
+  document.querySelectorAll('[data-home]').forEach(b => { b.onclick = () => { ui.homeTab = b.dataset.home; try{ localStorage.setItem('docket:homeTab', ui.homeTab); }catch(e){} ui.search = ''; render(); }; });
+  document.querySelectorAll('.more-tools').forEach(d => { d.ontoggle = () => { (ui.moreOpen = ui.moreOpen || {})[d.dataset.more] = d.open; }; });
+  const on = (id, fn) => { const el = document.getElementById(id); if(el) el.onclick = fn; };
+  on('allLectures', () => { ui.allLectures = true; render(); });
+  on('openProfWay', renderProfWayModal); on('openDecks', openDecksModal); on('studyNow', studyNow);
+  on('mSettings', () => { ui.showSettings = true; render(); });
+  const mCourse = document.getElementById('mCourse');
+  if(mCourse) mCourse.onchange = () => {
+    const v = mCourse.value; ui.search = ''; ui.allLectures = false;
+    if(v === '__add__'){ const add = document.getElementById('addCourseBtn'); render(); if(add) add.onclick(); return; }
+    if(v.startsWith('__un__')){ const c = state.courses.find(x => x.id === v.slice(6)); c.archived = false; c.updatedAt = Date.now(); saveState(['courses']); ui.activeCourse = c.id; ui.showDashboard = false; render(); return; }
+    ui.showDashboard = v === '__dash__'; ui.activeCourse = v === '__dash__' ? null : v; render();
+  };
   const openSettings = document.getElementById('openSettings');
   if(openSettings) openSettings.onclick = () => { ui.showSettings = true; render(); };
   const newLectureBtn = document.getElementById('newLectureBtn');
@@ -13532,7 +13832,7 @@ function wireEvents(){
   };
   const searchInput = document.getElementById('searchInput');
   if(searchInput){
-    searchInput.oninput = () => { ui.search = searchInput.value; render(); };
+    searchInput.oninput = () => { ui.search = searchInput.value; clearTimeout(window.__st); window.__st = setTimeout(() => { const at = searchInput.selectionStart; render(); const n = document.getElementById('searchInput'); if(n){ n.focus(); n.setSelectionRange(at, at); } }, 250); };
   }
   document.querySelectorAll('.entry[data-lecture]').forEach(el=>{
     el.onclick = () => { ui.openLecture = el.dataset.lecture; render(); };
@@ -13637,8 +13937,11 @@ function keytermsForCourse(courseId){
     .filter(x => x.score > 0)
     .sort((a, b) => b.score - a.score || b.at - a.at)
     .forEach(x => { const k = x.t.toLowerCase(); if(!seen.has(k) && out.length < 50){ seen.add(k); out.push(x.t); } });
+  const names = [];
+  Object.values(((state.caseBriefNotebooks || {})[courseId] || {}).sections || []).forEach(x => (x.blocks || []).forEach(b => names.push(b.caseName)));
+  names.slice(-12).forEach(n => String(n || '').split(/\s+vs?\.?\s+/i).forEach(w => { w = w.replace(/[,(].*$/, '').trim(); if(w.length > 3 && w.length < 25 && !seen.has(w.toLowerCase())){ seen.add(w.toLowerCase()); out.unshift(w); } }));
   let chars = 0;
-  return out.filter(t => (chars += t.length + 1) < 1100);
+  return out.slice(0, 50).filter(t => (chars += t.length + 1) < 1100);
 }
 function cloudTranscribe(wavBlob, apiKey, onProgress, noKeyterms){
   // XMLHttpRequest instead of fetch specifically because fetch has no upload-progress
@@ -13944,10 +14247,11 @@ function renderDocUploadModal(){
 // A definition is labeled the professor's only if it really appears in the transcript. The model is asked to copy her words,
 // but a copy is only trusted after this check (ignoring case, punctuation and spacing), so a paraphrase can never pass as hers.
 function normalizeForQuote(s){ return String(s || '').toLowerCase().replace(/['\u2019\u2018]/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/\b(?:um|uh|uhm|umm|er|erm)\b/g, ' ').replace(/ +/g, ' ').trim(); }
-// The notes put the professor's words in quotation marks, and the outline, rule bank and templates then treat anything quoted as hers.
+// The notes put the professor's words in quotation marks, and the outline, rule bank and templates then treat anything quoted as the professor's.
 // So quotation marks are kept only around words that really are in the source; anything else keeps its text but loses the marks.
+function courseQuoteSource(courseId){ return { norm: courseSource(courseId) + buildDictionary(courseId).map(d => normalizeForQuote(d.definition)).join(' | ') + ' ' }; }
 function verifyNoteQuotes(notes, source){
-  const src = ' ' + normalizeForQuote(source) + ' ';
+  const src = source && source.norm ? source.norm : ' ' + normalizeForQuote(source) + ' ';
   return String(notes || '').replace(/["\u201c]([^"\u201c\u201d\n]{12,}?)["\u201d]/g, (m, inner) => {
     const pieces = inner.split(/\s*(?:\.\.\.|\u2026|\[[^\]]*\])\s*/).map(normalizeForQuote).filter(Boolean);
     if(pieces.join(' ').split(' ').length < 4) return m;
@@ -14109,7 +14413,7 @@ async function reviewCaseBrief(caseName, fields, apiKey){
   const prompt = `You are helping a first-year law student improve their case-briefing skill for "${caseName}". Below is a case brief they wrote themselves, in their own words, for their own course. Use the web_search tool to check what this case actually held, if it's a real, findable case — this lets you verify their facts, issue, rule, and reasoning against the real thing rather than just checking whether it reads well. Do not invent details about the case if you can't find it; be honest about what you couldn't verify.
 
 STUDENT'S BRIEF:
-${briefText}
+${briefText}${profWayPrompt()}
 
 Return ONLY a JSON object, no markdown fences, no commentary:
 {
